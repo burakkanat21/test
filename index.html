@@ -4491,133 +4491,230 @@ body.dark-mode .fg-mini-verify,[data-theme="dark"] .fg-mini-verify{background:rg
 
 
 
-/* ================= V2.4 EKSTRA BÜYÜK YAZI TİPİ / YÜKSEK OKUNABİLİRLİK ================= */
+/* ================= V2.5 DENGELİ YAZI TİPİ + ORTALANMIŞ KATEGORİ + FAVORİLER KLASÖRÜ ================= */
 body {
-  font-size: 17px !important;
-  line-height: 1.48 !important;
+  font-size: 15.5px !important;
+  line-height: 1.44 !important;
 }
 
 /* Üst Bar & Hava Durumu */
-.topbar-title { font-size: 19px !important; line-height: 1.25 !important; }
-.topbar-sub { font-size: 14px !important; line-height: 1.28 !important; }
-.weather-pill { font-size: 13.5px !important; padding: 5px 10px !important; }
-.weather-pill .wp-icon { font-size: 16px !important; }
+.topbar-title { font-size: 17px !important; line-height: 1.24 !important; }
+.topbar-sub { font-size: 12.5px !important; line-height: 1.25 !important; }
+.weather-pill { font-size: 12px !important; padding: 4px 9px !important; }
+.weather-pill .wp-icon { font-size: 14px !important; }
 
 /* Alt Navigasyon */
 .bottom-nav {
   height: auto !important;
-  min-height: calc(var(--bottomnav-h) + 12px) !important;
-  padding-top: 8px !important;
-  padding-bottom: max(env(safe-area-inset-bottom, 6px), 10px) !important;
+  min-height: calc(var(--bottomnav-h) + 4px) !important;
+  padding-top: 6px !important;
+  padding-bottom: max(env(safe-area-inset-bottom, 6px), 8px) !important;
 }
 .nav-item {
-  font-size: 13.5px !important;
-  gap: 4px !important;
-  line-height: 1.2 !important;
+  font-size: 12px !important;
+  gap: 3px !important;
+  line-height: 1.18 !important;
 }
 
 /* Ana Menü — Hero & Sık Kullanılanlar */
-.home-hero-pill { font-size: 13.5px !important; padding: 5px 11px !important; }
-.qa-section-label { font-size: 14px !important; letter-spacing: 0.4px !important; margin: 16px 2px 9px !important; }
-.qa-card { padding: 14px 13px !important; gap: 11px !important; }
-.qa-title { font-size: 16.5px !important; line-height: 1.25 !important; }
+.home-hero-pill { font-size: 12px !important; padding: 4px 10px !important; }
+.qa-section-label { font-size: 12.5px !important; letter-spacing: 0.45px !important; margin: 13px 2px 7px !important; }
+.qa-card { padding: 11px 11px !important; gap: 9px !important; }
+.qa-title { font-size: 14.5px !important; line-height: 1.24 !important; }
 .qa-sub {
+  font-size: 12.5px !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+}
+
+/* Ana Menü — Kategori Akordiyon Başlıklarını Ortala (Enerji, Kompanzasyon vb.) */
+.menu-group-card.mg-collapsible .menu-group-header {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 8px !important;
+  padding: 14px 14px !important;
+}
+.menu-group-card.mg-collapsible .mg-head-left {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+.menu-group-card.mg-collapsible .mg-title-wrap {
+  width: 100% !important;
+  text-align: center !important;
+}
+.menu-group-card.mg-collapsible .menu-group-title {
   font-size: 14px !important;
   line-height: 1.32 !important;
-  white-space: normal !important;
-  overflow: visible !important;
-  text-overflow: unset !important;
+  text-align: center !important;
+  width: 100% !important;
 }
-
-/* Ana Menü — Kategori Akordiyon & Modül Kartları */
-.menu-group-title { font-size: 16px !important; line-height: 1.3 !important; }
 .mg-cat-sub {
-  font-size: 14.5px !important;
-  line-height: 1.38 !important;
+  font-size: 12.5px !important;
+  line-height: 1.34 !important;
+  text-align: center !important;
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: unset !important;
 }
-.menu-group-count { font-size: 13.5px !important; padding: 3px 10px !important; }
-.mg-toggle-pill { font-size: 13.5px !important; padding: 5px 10px !important; }
-.menu-group-card.mg-collapsible .mg-chevron { font-size: 16px !important; }
-.menu-num-pill { font-size: 13.5px !important; padding: 2px 8px !important; }
-.menu-title { font-size: 17.5px !important; line-height: 1.35 !important; }
+.menu-group-card.mg-collapsible .mg-head-right {
+  justify-content: center !important;
+  width: 100% !important;
+}
+.menu-group-count { font-size: 12px !important; padding: 3px 9px !important; }
+.mg-toggle-pill { font-size: 12px !important; padding: 4px 9px !important; }
+.menu-group-card.mg-collapsible .mg-chevron { font-size: 14px !important; }
+.menu-num-pill { font-size: 12px !important; padding: 2px 7px !important; }
+.menu-title { font-size: 15.5px !important; line-height: 1.32 !important; }
 .menu-sub {
-  font-size: 15px !important;
-  line-height: 1.4 !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: unset !important;
 }
-.home-footer { font-size: 14px !important; line-height: 1.48 !important; }
-.footer-ip-btn { font-size: 14px !important; }
+.home-footer { font-size: 12.5px !important; line-height: 1.44 !important; }
+.footer-ip-btn { font-size: 12.5px !important; }
+
+/* Ayrı Favorilerim Klasörü */
+#favFolderCard {
+  margin-bottom: 12px;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+#favFolderCard .mg-cat-icon.cat-fav {
+  background: #fef3c7;
+  color: #d97706;
+}
+body.dark-mode #favFolderCard .mg-cat-icon.cat-fav,
+[data-theme="dark"] #favFolderCard .mg-cat-icon.cat-fav {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+.fav-folder-empty {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+.fav-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.fav-folder-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+.fav-folder-open:active { transform: scale(0.98); }
+.fav-folder-title { font-size: 15px; font-weight: 700; color: var(--text-primary); display: block; line-height: 1.28; }
+.fav-folder-sub { font-size: 12.5px; color: var(--text-secondary); display: block; margin-top: 2px; line-height: 1.3; }
+.fav-folder-rm {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: #fef3c7;
+  color: #d97706;
+  font-size: 17px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+body.dark-mode .fav-folder-rm,
+[data-theme="dark"] .fav-folder-rm {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.45);
+}
 
 /* Ortak İç Modül Elemanları (Formlar, Butonlar, Sonuç Kutuları) */
-label { font-size: 15px !important; line-height: 1.38 !important; }
+label { font-size: 13.5px !important; line-height: 1.35 !important; }
 input[type="text"],
 input[type="number"],
 select,
 textarea {
-  font-size: 17px !important; /* iPhone otomatik yakınlaştırmayı da engeller */
+  font-size: 16px !important; /* iPhone otomatik yakınlaştırmayı engeller */
 }
-.card h4 { font-size: 16.5px !important; }
+.card h4 { font-size: 15px !important; }
 .calc,
 .transfer-btn,
 .example-btn,
 .gray-btn,
 .wa-btn,
 .mail-btn,
-.clear-btn { font-size: 16px !important; }
+.clear-btn { font-size: 14.5px !important; }
 .sub-btn,
 .update-btn,
 .chip-btn,
-.now-btn { font-size: 14.5px !important; }
-.result { font-size: 15.5px !important; line-height: 1.52 !important; }
-.result.template-box { font-size: 14.5px !important; line-height: 1.5 !important; }
-.result-banner-sub { font-size: 15px !important; }
-.helper-note { font-size: 14.5px !important; line-height: 1.48 !important; }
+.now-btn { font-size: 13px !important; }
+.result { font-size: 14px !important; line-height: 1.48 !important; }
+.result.template-box { font-size: 13px !important; line-height: 1.46 !important; }
+.result-banner-sub { font-size: 13.5px !important; }
+.helper-note { font-size: 13px !important; line-height: 1.44 !important; }
 .phase-block-title,
 .im-matrix-box,
 .box-val,
-.komp-line { font-size: 15px !important; }
-.box-title { font-size: 14px !important; }
-.box-tag { font-size: 13.5px !important; }
-.trafo-legend { font-size: 14.5px !important; }
-.rf-answer-box { font-size: 16px !important; }
-.im-main-tab-btn { font-size: 15px !important; }
-.chan-multi-title { font-size: 14px !important; }
-.chan-multi-desc { font-size: 14.5px !important; }
-.chan-multi-row { font-size: 15px !important; }
-.rds-tile-name { font-size: 15.5px !important; }
-.rds-tile-sub { font-size: 14px !important; }
-.rds-val-chip { font-size: 14.5px !important; }
-.rds-mini-btn { font-size: 14px !important; }
+.komp-line { font-size: 13.5px !important; }
+.box-title { font-size: 12.5px !important; }
+.box-tag { font-size: 12px !important; }
+.trafo-legend { font-size: 13px !important; }
+.rf-answer-box { font-size: 14.5px !important; }
+.im-main-tab-btn { font-size: 14px !important; }
+.chan-multi-title { font-size: 12.5px !important; }
+.chan-multi-desc { font-size: 13px !important; }
+.chan-multi-row { font-size: 13.5px !important; }
+.rds-tile-name { font-size: 14px !important; }
+.rds-tile-sub { font-size: 12.5px !important; }
+.rds-val-chip { font-size: 13px !important; }
+.rds-mini-btn { font-size: 13px !important; }
 .share-fallback-msg,
 .share-link-btn,
-.copy-feedback { font-size: 14px !important; }
+.copy-feedback { font-size: 13px !important; }
 .vpn-warn-box,
 .modal-card p,
-.modal-addr { font-size: 15.5px !important; line-height: 1.48 !important; }
+.modal-addr { font-size: 14px !important; line-height: 1.45 !important; }
 
 /* Modül 06 — İl / İstasyon & Frekans Sorgula */
-.fg-inline-title { font-size: 16.5px !important; }
+.fg-inline-title { font-size: 15px !important; }
 .fg-inline-sub,
 .fg-st-meta,
 .fg-addr-box,
 .fg-action-btn,
 .fg-count-bar,
-.fg-hit-loc { font-size: 14.5px !important; line-height: 1.42 !important; }
+.fg-hit-loc { font-size: 13px !important; line-height: 1.4 !important; }
 .fg-badge,
 .fg-status-pill,
 .fg-region-note,
-.fg-mini-verify { font-size: 13.5px !important; }
-.fg-freq-chip { font-size: 15px !important; }
+.fg-mini-verify { font-size: 12px !important; }
+.fg-freq-chip { font-size: 13.5px !important; }
 .fg-hit-ch,
 .fg-btn-fetch,
-.fg-btn-del { font-size: 15px !important; }
-.fg-chevron { font-size: 15px !important; }
-.fg-empty { font-size: 15px !important; }
+.fg-btn-del { font-size: 14px !important; }
+.fg-chevron { font-size: 13.5px !important; }
+.fg-empty { font-size: 14px !important; }
 
 /* Gömülü Modül: BTK / EMR (#btk-root) */
 #btk-root .brand p,
@@ -4629,20 +4726,20 @@ textarea {
 #btk-root .res-tab-btn,
 #btk-root .sub,
 #btk-root .note-box,
-#btk-root .check-pill { font-size: 14.5px !important; }
+#btk-root .check-pill { font-size: 13px !important; }
 #btk-root .type-badge,
 #btk-root .kpi .lbl,
 #btk-root .pinpoint-legend,
 #btk-root .badge-exact,
-#btk-root .badge-suspect { font-size: 13.5px !important; }
+#btk-root .badge-suspect { font-size: 12px !important; }
 #btk-root .btn,
 #btk-root table,
 #btk-root .empty-state,
-#btk-root details.btk-details-toggle > summary { font-size: 15px !important; }
+#btk-root details.btk-details-toggle > summary { font-size: 13.5px !important; }
 #btk-root input[type="text"],
 #btk-root input[type="number"],
 #btk-root select,
-#btk-root textarea { font-size: 17px !important; }
+#btk-root textarea { font-size: 16px !important; }
 
 /* Gömülü Modül: Test Ton Üreteci (#tg-root) */
 #tg-root .corr-labels,
@@ -4653,21 +4750,21 @@ textarea {
 #tg-root .kpi-sub,
 #tg-root .scope-meta,
 #tg-root .nudge-btn,
-#tg-root footer { font-size: 13.5px !important; }
+#tg-root footer { font-size: 12px !important; }
 #tg-root .note,
 #tg-root .preset-btn,
 #tg-root .field-top,
 #tg-root .chip,
 #tg-root .seg-btn,
 #tg-root .warn-banner,
-#tg-root .toast { font-size: 14.5px !important; }
+#tg-root .toast { font-size: 13px !important; }
 #tg-root .mode-tab,
-#tg-root .info-box { font-size: 15px !important; }
+#tg-root .info-box { font-size: 13.5px !important; }
 #tg-root .card-title,
 #tg-root .field-val,
-#tg-root .info-box-title { font-size: 16px !important; }
+#tg-root .info-box-title { font-size: 14px !important; }
 #tg-root input[type="number"],
-#tg-root select { font-size: 17px !important; }
+#tg-root select { font-size: 16px !important; }
 
 /* Gömülü Modül: MPX / FM (#mf-root & #mpx-gen-wrap) */
 #mf-root .kpi-label,
@@ -4682,7 +4779,7 @@ textarea {
 #mf-root thead th,
 #mf-root .trace-chip,
 #mf-root .formula-note,
-#mf-root .inline-check { font-size: 13.5px !important; }
+#mf-root .inline-check { font-size: 12px !important; }
 #mf-root .field-head,
 #mf-root .readout,
 #mf-root .dev-meter-head,
@@ -4690,13 +4787,13 @@ textarea {
 #mf-root .home-hero p,
 #mf-root .btn,
 #mf-root .view-tab-btn,
-#mf-root .app-footer { font-size: 14.5px !important; }
-#mf-root .ctrl-group h3 { font-size: 15.5px !important; }
+#mf-root .app-footer { font-size: 13px !important; }
+#mf-root .ctrl-group h3 { font-size: 14px !important; }
 #mf-root .field-head input[type="number"],
-#mf-root .field-head select { font-size: 16.5px !important; }
-#mf-root .info-box .val { font-size: 15.5px !important; }
+#mf-root .field-head select { font-size: 15px !important; }
+#mf-root .info-box .val { font-size: 14px !important; }
 #mf-root .action-bar-stack .btn,
-#mf-root .snackbar { font-size: 15px !important; }
+#mf-root .snackbar { font-size: 13.5px !important; }
 
 #mpx-gen-wrap .mpx-kpi-label,
 #mpx-gen-wrap .mpx-kpi-sub,
@@ -4705,14 +4802,14 @@ textarea {
 #mpx-gen-wrap code,
 #mpx-gen-wrap .mpx-trace-chip,
 #mpx-gen-wrap .mpx-zoom,
-#mpx-gen-wrap .mpx-formula-note { font-size: 13.5px !important; }
+#mpx-gen-wrap .mpx-formula-note { font-size: 12px !important; }
 #mpx-gen-wrap .mpx-field-head,
 #mpx-gen-wrap .mpx-readout,
 #mpx-gen-wrap table,
-#mpx-gen-wrap .mpx-btn { font-size: 14.5px !important; }
-#mpx-gen-wrap .mpx-ctrl-group h4 { font-size: 15.5px !important; }
-#mpx-gen-wrap .mpx-section-banner { font-size: 16px !important; }
-#mpx-gen-wrap .mpx-field-head input[type="number"] { font-size: 16.5px !important; }
+#mpx-gen-wrap .mpx-btn { font-size: 13px !important; }
+#mpx-gen-wrap .mpx-ctrl-group h4 { font-size: 14px !important; }
+#mpx-gen-wrap .mpx-section-banner { font-size: 14.5px !important; }
+#mpx-gen-wrap .mpx-field-head input[type="number"] { font-size: 15px !important; }
 
   </style>
 
@@ -16436,44 +16533,107 @@ textarea {
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function ensureFavFolder() {
+    var existing = document.getElementById("favFolderCard");
+    if (existing) return existing;
+    var qaGrid = document.getElementById("qaGrid");
+    if (!qaGrid || !qaGrid.parentNode) return null;
+
+    var card = document.createElement("div");
+    card.id = "favFolderCard";
+    card.className = "menu-group-card mg-collapsible";
+    card.innerHTML =
+      '<div class="menu-group-header" role="button" tabindex="0" aria-expanded="false">' +
+        '<span class="mg-head-left">' +
+          '<span class="mg-cat-icon cat-fav"><span style="font-size:18px;line-height:1;">★</span></span>' +
+          '<span class="mg-title-wrap">' +
+            '<span class="menu-group-title">Favorilerim</span>' +
+            '<span class="mg-cat-sub" id="favFolderSub" style="display:block;">Modüllerdeki ☆ ile buraya ekle</span>' +
+          '</span>' +
+        '</span>' +
+        '<span class="mg-head-right">' +
+          '<span class="menu-group-count" id="favFolderCount">0 Favori</span>' +
+          '<span class="mg-toggle-pill"><span class="mg-toggle-txt">Aç</span> <span class="mg-chevron">▾</span></span>' +
+        '</span>' +
+      '</div>' +
+      '<div class="menu-list" id="favFolderList"></div>';
+
+    if (qaGrid.nextSibling) {
+      qaGrid.parentNode.insertBefore(card, qaGrid.nextSibling);
+    } else {
+      qaGrid.parentNode.appendChild(card);
+    }
+    return card;
+  }
+
   function renderFavorites(catalog) {
-    var grid = document.getElementById("qaGrid");
-    var lbl = document.getElementById("qaSectionLabel");
-    if (!grid) return;
-    if (!DEFAULT_QA_HTML) DEFAULT_QA_HTML = grid.innerHTML;
+    // Sık Kullanılanlar (#qaGrid) her zaman sabit kalır, asla silinmez!
+    var card = ensureFavFolder();
+    if (!card) return;
+    var listEl = document.getElementById("favFolderList");
+    var countEl = document.getElementById("favFolderCount");
+    var subEl = document.getElementById("favFolderSub");
+    if (!listEl) return;
+
     var favs = loadFavs();
-    if (!favs.length) {
-      if (lbl) lbl.textContent = "Sık Kullanılanlar";
-      grid.innerHTML = DEFAULT_QA_HTML;
-      return;
-    }
     var valid = favs.map(function(id) { return catalog[id]; }).filter(Boolean);
+    if (countEl) countEl.textContent = valid.length + " Favori";
+    if (subEl) subEl.textContent = valid.length ? "Yıldızladığın modüllere hızlı erişim" : "Modüllerdeki ☆ ile buraya ekle";
+
     if (!valid.length) {
-      if (lbl) lbl.textContent = "Sık Kullanılanlar";
-      grid.innerHTML = DEFAULT_QA_HTML;
+      listEl.innerHTML = '<div class="fav-folder-empty">Henüz favori eklemedin. Aşağıdaki modüllerin yanındaki <strong>☆</strong> yıldızına dokunarak bu klasöre ekleyebilirsin.</div>';
       return;
     }
-    if (lbl) lbl.textContent = "Favorilerim (" + valid.length + ")";
-    var colors = ["blue","teal","indigo","amber"];
-    grid.innerHTML = valid.map(function(item, idx) {
-      var c = colors[idx % colors.length];
-      return '<button type="button" class="qa-card" data-fav-run="' + escHtml(item.id) + '">' +
-        '<span class="qa-icon ' + c + '"><span style="font-size:16px;line-height:1;">★</span></span>' +
-        '<span class="qa-text"><span class="qa-title" style="display:block;">' + escHtml(item.title) + '</span>' +
-        '<span class="qa-sub" style="display:block;">' + escHtml(item.sub) + '</span></span>' +
-      '</button>';
+
+    listEl.innerHTML = valid.map(function(item) {
+      return '<div class="fav-folder-row">' +
+        '<button type="button" class="fav-folder-open" data-fav-run="' + escHtml(item.id) + '">' +
+          '<span><span class="fav-folder-title">' + escHtml(item.title) + '</span>' +
+          '<span class="fav-folder-sub">' + escHtml(item.sub) + '</span></span>' +
+          '<span style="color:var(--text-muted);font-size:18px;line-height:1;">›</span>' +
+        '</button>' +
+        '<button type="button" class="fav-folder-rm" data-fav-rm="' + escHtml(item.id) + '" aria-label="Favorilerden çıkar" title="Favorilerden çıkar">★</button>' +
+      '</div>';
     }).join("");
-    var btns = grid.querySelectorAll("[data-fav-run]");
-    for (var i = 0; i < btns.length; i++) {
+
+    var openBtns = listEl.querySelectorAll("[data-fav-run]");
+    for (var i = 0; i < openBtns.length; i++) {
       (function(b) {
         b.addEventListener("click", function() {
           var id = b.getAttribute("data-fav-run");
           var entry = catalog[id];
           if (entry && entry.el) entry.el.click();
         });
-      })(btns[i]);
+      })(openBtns[i]);
+    }
+    var rmBtns = listEl.querySelectorAll("[data-fav-rm]");
+    for (var j = 0; j < rmBtns.length; j++) {
+      (function(b) {
+        b.addEventListener("click", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var id = b.getAttribute("data-fav-rm");
+          var cur = loadFavs();
+          var pos = cur.indexOf(id);
+          if (pos !== -1) {
+            cur.splice(pos, 1);
+            saveFavs(cur);
+            var starOrig = document.querySelector('.fav-star-btn[data-fav-id="' + id + '"]');
+            if (starOrig) {
+              starOrig.classList.remove("is-fav");
+              starOrig.textContent = "☆";
+            }
+            renderFavorites(catalog);
+            var entry = catalog[id];
+            if (typeof window.showToast === "function") {
+              window.showToast(((entry && entry.title) ? entry.title : "Modül") + " favorilerden çıkarıldı");
+            }
+          }
+        });
+      })(rmBtns[j]);
     }
   }
+
 
   function initHomeMenuAccordion() {
     var home = document.getElementById("view-home");
@@ -16549,7 +16709,7 @@ textarea {
       var list = card.querySelector(".menu-list");
       if (!header || !list) continue;
       var items = list.querySelectorAll(".menu-item");
-      if (items.length <= 1) continue;
+      if (card.id !== "favFolderCard" && items.length <= 1) continue;
       card.classList.add("mg-collapsible");
       multiCards.push(card);
 
