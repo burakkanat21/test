@@ -4811,6 +4811,91 @@ textarea {
 #mpx-gen-wrap .mpx-section-banner { font-size: 14.5px !important; }
 #mpx-gen-wrap .mpx-field-head input[type="number"] { font-size: 15px !important; }
 
+  
+    /* === V2.7: AYRI KATEGORİ EKRANI === */
+    #view-category .cat-screen-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    #view-category .cat-screen-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    #view-category .cat-screen-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin: 0;
+    }
+    #view-category .cat-screen-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    #view-category .cat-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong, var(--border));
+      background: var(--bg-subtle, rgba(148,163,184,0.12));
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #view-category .cat-back-pill:active { transform: scale(0.97); }
+    #view-category .cat-screen-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    #view-category .cat-screen-card .menu-list {
+      display: flex !important;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-top: none !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    /* Ana menüdeki kategori kartları artık satır içi açılmaz, ayrı ekrana geçer */
+    .mg-screen-mode .menu-list {
+      display: none !important;
+    }
+    .mg-screen-mode .menu-group-header {
+      cursor: pointer;
+    }
+    .mg-screen-mode .mg-toggle-pill .mg-chevron {
+      transform: rotate(-90deg);
+      display: inline-block;
+    }
+    #view-category .fav-folder-empty {
+      padding: 18px 14px;
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
   </style>
 
   <script>
@@ -4826,6 +4911,8 @@ textarea {
     window.PAGE_META = {
 
       "view-home":  { title: "TRT Saha Paneli", sub: "Verici İşletmeleri • 20 Modül" },
+
+      "view-category": { title: "Kategori", sub: "Modül seçin" },
 
       "view-freq":  { title: "TRT Frekans & İstasyon", sub: "81 İl • Çukurova Hazır • Canlı RTÜK" },
 
@@ -5151,7 +5238,7 @@ textarea {
 
       var unitEl = unitId ? document.getElementById(unitId) : null;
 
-      var unit = unitEl ? unitEl.value : "auto";
+      var unit = unitEl ? String(unitEl.value || "auto").toLowerCase() : "auto";
 
       var lowRaw = raw.toLowerCase();
 
@@ -5572,7 +5659,7 @@ textarea {
       }
 
       if (window._prevPageId === "view-tone" && pageId !== "view-tone" && typeof window.tgStopAll === "function") { window.tgStopAll(); }
-      var ids = ["view-home", "view-freq", "view-rf", "view-tone", "view-mpx", "view-emr", "view-im", "view-komp", "view-elek", "view-sont", "view-conv", "view-gen", "view-rds", "view-klima", "view-note"];
+      var ids = ["view-home", "view-category", "view-freq", "view-rf", "view-tone", "view-mpx", "view-emr", "view-im", "view-komp", "view-elek", "view-sont", "view-conv", "view-gen", "view-rds", "view-klima", "view-note"];
 
       for (var i = 0; i < ids.length; i++) {
 
@@ -5588,7 +5675,7 @@ textarea {
 
       document.getElementById("topBrandMark").style.display = isHome ? "inline-flex" : "none";
 
-      document.getElementById("topResetBtn").style.display = isHome ? "none" : "inline-flex";
+      document.getElementById("topResetBtn").style.display = (isHome || pageId === "view-category") ? "none" : "inline-flex";
 
 
 
@@ -6096,7 +6183,7 @@ textarea {
 
     window.convResistors = function () {
 
-      var parts = String(document.getElementById("resListInput").value || "").split(/[,;\s]+/), vals = [];
+      var rawRes = String(document.getElementById("resListInput").value || "").trim(); var parts; if (rawRes.indexOf(";") !== -1) { parts = rawRes.split(/[;\s]+/); } else if (/^\d+,\d+(?:\s+\d+,\d+)+$/.test(rawRes)) { parts = rawRes.split(/\s+/); } else { parts = rawRes.split(/[,;\s]+/); } var vals = [];
 
       for (var i = 0; i < parts.length; i++) { var n = Number(String(parts[i] || "").replace(",", ".")); if (isFinite(n) && n > 0) vals.push(n); }
 
@@ -6484,7 +6571,7 @@ textarea {
 
       var rawUpper = raw.toUpperCase().replace(/\s+/g,"");
 
-      var unit = document.getElementById("chanFreqUnit").value;
+      var unit = String(document.getElementById("chanFreqUnit").value || "auto").toLowerCase();
 
       if (!rawUpper) {
 
@@ -6771,7 +6858,7 @@ textarea {
 
       }
 
-      var eLimit = 6.2; if (f>400&&f<=2000) eLimit = 0.31*Math.sqrt(f); else if (f>2000) eLimit = 13.7; else if (f>=1&&f<10) eLimit = 19.6/Math.sqrt(f);
+      var eLimit = 6.2, ruleLabel = "10–400 MHz"; if (f < 1) { eLimit = 19.3; ruleLabel = "0,01–1 MHz"; } else if (f < 10) { eLimit = 19.3 / Math.sqrt(f); ruleLabel = "1–10 MHz"; } else if (f <= 400) { eLimit = 6.2; ruleLabel = "10–400 MHz"; } else if (f <= 789) { eLimit = 0.305 * Math.sqrt(f); ruleLabel = "400–789 MHz"; } else if (f <= 2000) { eLimit = 0.275 * Math.sqrt(f); ruleLabel = "790–2000 MHz"; } else { eLimit = 12.3; ruleLabel = "2000–94000 MHz"; }
 
       var eirp = p * Math.pow(10, gDb / 10), dist = Math.sqrt(30 * eirp) / eLimit;
 
@@ -6779,7 +6866,7 @@ textarea {
 
       document.getElementById("emrLimitVal").textContent = "Limit: " + window.fmt(eLimit,2) + " V/m\nEIRP: " + window.fmt(eirp,1) + " W";
 
-      document.getElementById("emrOut").textContent = "• Bant: " + window.detectBandName(f) + " (" + window.fmt(f,1) + " MHz)\n• Minimum Güvenlik Mesafesi: " + window.fmt(dist,3) + " metre";
+      document.getElementById("emrOut").textContent = "• Bant: " + window.detectBandName(f) + " (" + window.fmt(f,1) + " MHz)\n• BTK Tek Cihaz Limiti (" + ruleLabel + "): " + window.fmt(eLimit,2) + " V/m\n• Minimum Güvenlik Mesafesi: " + window.fmt(dist,3) + " metre";
 
     };
 
@@ -8555,14 +8642,30 @@ textarea {
 
 
 
+    window.goBackFromTop = function () {
+      if (window.currentPageId === "view-category") {
+        window.showPage("view-home");
+        return;
+      }
+      if (window._activeCatKey && window._openedFromCategory && typeof window.openCategoryScreen === "function") {
+        window.openCategoryScreen(window._activeCatKey, false);
+        return;
+      }
+      window.showPage("view-home");
+    };
+
     window.addEventListener("popstate", function (ev) {
-
-      var target = (ev && ev.state && ev.state.pageId) ? ev.state.pageId : "view-home";
-
+      var st = (ev && ev.state) ? ev.state : {};
+      var target = st.pageId || "view-home";
       if (!window.PAGE_META[target]) target = "view-home";
-
+      if (target === "view-category" && st.catKey && typeof window.openCategoryScreen === "function") {
+        window.openCategoryScreen(st.catKey, true);
+        return;
+      }
+      if (target === "view-home") {
+        window._openedFromCategory = false;
+      }
       if (target !== window.currentPageId) window.showPage(target, false, true);
-
     });
 
 
@@ -8625,7 +8728,7 @@ textarea {
 
       <div class="topbar-left">
 
-        <button type="button" id="topBackBtn" class="icon-btn" style="display:none;" aria-label="Geri" onclick="window.showPage('view-home')">
+        <button type="button" id="topBackBtn" class="icon-btn" style="display:none;" aria-label="Geri" onclick="window.goBackFromTop()">
 
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
 
@@ -8887,7 +8990,24 @@ textarea {
       <!-- ==================== SAYFA 6: ANTEN VE RF KAPSAMA ==================== -->
 
       
-      <section id="view-freq" class="page-view">
+            <!-- ============ KATEGORİ ALT EKRANI (V2.7) ============ -->
+      <section id="view-category" class="page-view">
+        <div class="cat-screen-head">
+          <div class="cat-screen-head-left">
+            <span class="mg-cat-icon cat-blue" id="catViewIcon"></span>
+            <div style="min-width:0;">
+              <h2 class="cat-screen-title" id="catViewTitle">Kategori</h2>
+              <div class="cat-screen-sub" id="catViewSub">Modül seçin</div>
+            </div>
+          </div>
+          <button type="button" class="cat-back-pill" id="catViewBackBtn" onclick="window.showPage('view-home')">← Ana Menü</button>
+        </div>
+        <div class="cat-screen-card">
+          <div class="menu-list" id="catViewList"></div>
+        </div>
+      </section>
+
+<section id="view-freq" class="page-view">
         <div class="sub-tabs" role="tablist">
           <button type="button" id="fgTabStations" class="sub-btn active" onclick="window.fgShowSub('stations')">İl / İstasyon</button>
           <button type="button" id="fgTabReverse" class="sub-btn" onclick="window.fgShowSub('reverse')">Frekans Sorgula</button>
@@ -16515,7 +16635,9 @@ textarea {
 (function() {
   var FAV_KEY = "trtSahaFavs_v1";
   var MAX_FAVS = 6;
-  var DEFAULT_QA_HTML = "";
+  var catRegistry = {};
+  var activeCatKey = null;
+  var catalogRef = {};
 
   function loadFavs() {
     try {
@@ -16541,9 +16663,9 @@ textarea {
 
     var card = document.createElement("div");
     card.id = "favFolderCard";
-    card.className = "menu-group-card mg-collapsible";
+    card.className = "menu-group-card mg-collapsible mg-screen-mode";
     card.innerHTML =
-      '<div class="menu-group-header" role="button" tabindex="0" aria-expanded="false">' +
+      '<div class="menu-group-header" role="button" tabindex="0">' +
         '<span class="mg-head-left">' +
           '<span class="mg-cat-icon cat-fav"><span style="font-size:18px;line-height:1;">★</span></span>' +
           '<span class="mg-title-wrap">' +
@@ -16553,7 +16675,7 @@ textarea {
         '</span>' +
         '<span class="mg-head-right">' +
           '<span class="menu-group-count" id="favFolderCount">0 Favori</span>' +
-          '<span class="mg-toggle-pill"><span class="mg-toggle-txt">Aç</span> <span class="mg-chevron">▾</span></span>' +
+          '<span class="mg-toggle-pill"><span class="mg-toggle-txt">Aç</span> <span class="mg-chevron">›</span></span>' +
         '</span>' +
       '</div>' +
       '<div class="menu-list" id="favFolderList"></div>';
@@ -16566,25 +16688,14 @@ textarea {
     return card;
   }
 
-  function renderFavorites(catalog) {
-    // Sık Kullanılanlar (#qaGrid) her zaman sabit kalır, asla silinmez!
-    var card = ensureFavFolder();
-    if (!card) return;
-    var listEl = document.getElementById("favFolderList");
-    var countEl = document.getElementById("favFolderCount");
-    var subEl = document.getElementById("favFolderSub");
+  function renderFavoritesHtml(listEl, catalog) {
     if (!listEl) return;
-
     var favs = loadFavs();
     var valid = favs.map(function(id) { return catalog[id]; }).filter(Boolean);
-    if (countEl) countEl.textContent = valid.length + " Favori";
-    if (subEl) subEl.textContent = valid.length ? "Yıldızladığın modüllere hızlı erişim" : "Modüllerdeki ☆ ile buraya ekle";
-
     if (!valid.length) {
-      listEl.innerHTML = '<div class="fav-folder-empty">Henüz favori eklemedin. Aşağıdaki modüllerin yanındaki <strong>☆</strong> yıldızına dokunarak bu klasöre ekleyebilirsin.</div>';
+      listEl.innerHTML = '<div class="fav-folder-empty">Henüz favori eklemedin. Kategorilerdeki modüllerin yanındaki <strong>☆</strong> yıldızına dokunarak buraya ekleyebilirsin.</div>';
       return;
     }
-
     listEl.innerHTML = valid.map(function(item) {
       return '<div class="fav-folder-row">' +
         '<button type="button" class="fav-folder-open" data-fav-run="' + escHtml(item.id) + '">' +
@@ -16602,6 +16713,8 @@ textarea {
         b.addEventListener("click", function() {
           var id = b.getAttribute("data-fav-run");
           var entry = catalog[id];
+          window._openedFromCategory = true;
+          window._activeCatKey = "__fav__";
           if (entry && entry.el) entry.el.click();
         });
       })(openBtns[i]);
@@ -16634,15 +16747,97 @@ textarea {
     }
   }
 
+  function renderFavorites(catalog) {
+    var card = ensureFavFolder();
+    if (!card) return;
+    var countEl = document.getElementById("favFolderCount");
+    var subEl = document.getElementById("favFolderSub");
+    var favs = loadFavs();
+    var valid = favs.map(function(id) { return catalog[id]; }).filter(Boolean);
+    if (countEl) countEl.textContent = valid.length + " Favori";
+    if (subEl) subEl.textContent = valid.length ? "Yıldızladığın modüllere hızlı erişim" : "Modüllerdeki ☆ ile buraya ekle";
 
-  function initHomeMenuAccordion() {
+    if (window.currentPageId === "view-category" && activeCatKey === "__fav__") {
+      var catSub = document.getElementById("catViewSub");
+      var catList = document.getElementById("catViewList");
+      if (catSub) catSub.textContent = valid.length + " Favori Modül";
+      renderFavoritesHtml(catList, catalog);
+    }
+  }
+
+  function returnActiveNodesHome() {
+    if (!activeCatKey || activeCatKey === "__fav__") return;
+    var prev = catRegistry[activeCatKey];
+    if (!prev || !prev.homeList) return;
+    var catList = document.getElementById("catViewList");
+    if (!catList) return;
+    while (catList.firstChild) {
+      prev.homeList.appendChild(catList.firstChild);
+    }
+  }
+
+  window.openCategoryScreen = function(catKey, skipHistory) {
+    var catList = document.getElementById("catViewList");
+    var catTitle = document.getElementById("catViewTitle");
+    var catSub = document.getElementById("catViewSub");
+    var catIcon = document.getElementById("catViewIcon");
+    if (!catList) return;
+
+    returnActiveNodesHome();
+    catList.innerHTML = "";
+    activeCatKey = catKey;
+    window._activeCatKey = catKey;
+    window._openedFromCategory = false;
+
+    if (catKey === "__fav__") {
+      var favs = loadFavs().map(function(id) { return catalogRef[id]; }).filter(Boolean);
+      if (catTitle) catTitle.textContent = "Favorilerim";
+      if (catSub) catSub.textContent = favs.length + " Favori Modül";
+      if (catIcon) {
+        catIcon.className = "mg-cat-icon cat-fav";
+        catIcon.innerHTML = '<span style="font-size:18px;line-height:1;">★</span>';
+      }
+      if (window.PAGE_META && window.PAGE_META["view-category"]) {
+        window.PAGE_META["view-category"].title = "Favorilerim";
+        window.PAGE_META["view-category"].sub = favs.length + " Favori Modül";
+      }
+      renderFavoritesHtml(catList, catalogRef);
+    } else {
+      var info = catRegistry[catKey];
+      if (!info) { window.showPage("view-home"); return; }
+      if (catTitle) catTitle.textContent = info.title;
+      if (catSub) catSub.textContent = info.countText + (info.sub ? " • " + info.sub : "");
+      if (catIcon) {
+        catIcon.className = "mg-cat-icon " + info.iconCls;
+        catIcon.innerHTML = info.iconSvg;
+      }
+      if (window.PAGE_META && window.PAGE_META["view-category"]) {
+        window.PAGE_META["view-category"].title = info.title;
+        window.PAGE_META["view-category"].sub = info.countText;
+      }
+      while (info.homeList.firstChild) {
+        catList.appendChild(info.homeList.firstChild);
+      }
+    }
+
+    if (typeof window.showPage === "function") {
+      window.showPage("view-category", true, true);
+    }
+    if (!skipHistory && window.history && typeof window.history.pushState === "function") {
+      try {
+        window.history.pushState({ pageId: "view-category", catKey: catKey }, "", "#view-category");
+      } catch (e) {}
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  };
+
+  function initHomeMenuCategories() {
     var home = document.getElementById("view-home");
     if (!home) return;
-    var grid = document.getElementById("qaGrid");
-    if (grid && !DEFAULT_QA_HTML) DEFAULT_QA_HTML = grid.innerHTML;
 
-    // 1. Modullere yildiz (Favorilere Ekle) butonu ekle
+    // 1. Modüllere yıldız (Favorilere Ekle) butonu ekle
     var catalog = {};
+    catalogRef = catalog;
     var favs = loadFavs();
     var allItems = home.querySelectorAll(".menu-list .menu-item");
     for (var k = 0; k < allItems.length; k++) {
@@ -16653,12 +16848,22 @@ textarea {
       var rawTitle = tNode ? (tNode.textContent || "").replace(/^\s*\d+\s*/, "").replace(/\s*DENEME\s*/i, "").trim() : ("Modül " + (k + 1));
       var rawSub = sNode ? (sNode.textContent || "").trim() : "Kısayol";
       var id = "mod_" + k + "_" + rawTitle.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/g, "_").slice(0, 20);
-      catalog[id] = { id: id, title: rawTitle, sub: rawSub.slice(0, 28), el: el };
+      catalog[id] = { id: id, title: rawTitle, sub: rawSub.slice(0, 32), el: el };
 
       var wrap = document.createElement("div");
       wrap.className = "menu-item-wrap";
       el.parentNode.insertBefore(wrap, el);
       wrap.appendChild(el);
+
+      // Bir modüle kategori ekranından tıklandıysa Geri tuşu o kategoriye dönsün
+      el.addEventListener("click", function() {
+        if (window.currentPageId === "view-category" && activeCatKey) {
+          window._openedFromCategory = true;
+          window._activeCatKey = activeCatKey;
+        } else {
+          window._openedFromCategory = false;
+        }
+      });
 
       var star = document.createElement("button");
       star.type = "button";
@@ -16698,39 +16903,51 @@ textarea {
       })(star, id, rawTitle);
     }
 
+    // 2. Favorilerim klasörünü oluştur & ayrı ekran olarak bağla
+    var favCard = ensureFavFolder();
     renderFavorites(catalog);
+    if (favCard) {
+      var favHeader = favCard.querySelector(".menu-group-header");
+      if (favHeader) {
+        favHeader.addEventListener("click", function() { window.openCategoryScreen("__fav__", false); });
+        favHeader.addEventListener("keydown", function(e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); window.openCategoryScreen("__fav__", false); }
+        });
+      }
+    }
 
-    // 2. Kategori akordeonu + Aç ▾ / Kapat ▴ yazisi
+    // 3. Çok modüllü kategorileri akordeon yerine ayrı kategori ekranına bağla
     var cards = home.querySelectorAll(".menu-group-card");
-    var multiCards = [];
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
+      if (card.id === "favFolderCard") continue;
       var header = card.querySelector(".menu-group-header");
       var list = card.querySelector(".menu-list");
       if (!header || !list) continue;
       var items = list.querySelectorAll(".menu-item");
-      if (card.id !== "favFolderCard" && items.length <= 1) continue;
-      card.classList.add("mg-collapsible");
-      multiCards.push(card);
+      if (items.length <= 1) continue;
 
+      card.classList.add("mg-collapsible", "mg-screen-mode");
       var titleEl = header.querySelector(".menu-group-title");
+      var rawCatTitle = titleEl ? (titleEl.textContent || "").trim() : ("Kategori " + (i + 1));
+      var tText = rawCatTitle.toLowerCase();
+      var iconCls = "cat-blue";
+      var iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49"></path><path d="M7.76 16.24a6 6 0 0 1 0-8.49"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M4.93 19.07a10 10 0 0 1 0-14.14"></path></svg>';
+      var subText = "";
+      if (tText.indexOf("uzaktan") !== -1) {
+        iconCls = "cat-blue";
+        subText = "UZİ • Adresler • RTÜK • Uydu • Rehber";
+      } else if (tText.indexOf("rf") !== -1 || tText.indexOf("frekans") !== -1) {
+        iconCls = "cat-indigo";
+        iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"></path></svg>';
+        subText = "Anten • IM Analiz • Test Ton • FM/Link";
+      } else if (tText.indexOf("enerji") !== -1) {
+        iconCls = "cat-amber";
+        iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>';
+        subText = "Güç • Kompanzasyon • UPS • Klima";
+      }
+
       if (titleEl && !header.querySelector(".mg-cat-icon")) {
-        var tText = (titleEl.textContent || "").toLowerCase();
-        var iconCls = "cat-blue";
-        var iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49"></path><path d="M7.76 16.24a6 6 0 0 1 0-8.49"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M4.93 19.07a10 10 0 0 1 0-14.14"></path></svg>';
-        var subText = "";
-        if (tText.indexOf("uzaktan") !== -1) {
-          iconCls = "cat-blue";
-          subText = "UZİ • Adresler • RTÜK • Uydu • Rehber";
-        } else if (tText.indexOf("rf") !== -1 || tText.indexOf("frekans") !== -1) {
-          iconCls = "cat-indigo";
-          iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"></path></svg>';
-          subText = "Anten • IM Analiz • Test Ton • FM/Link";
-        } else if (tText.indexOf("enerji") !== -1) {
-          iconCls = "cat-amber";
-          iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>';
-          subText = "Güç • Kompanzasyon • UPS • Klima";
-        }
         var leftWrap = document.createElement("span");
         leftWrap.className = "mg-head-left";
         var iconBox = document.createElement("span");
@@ -16752,6 +16969,7 @@ textarea {
       }
 
       var countEl = header.querySelector(".menu-group-count");
+      var countTxt = countEl ? (countEl.textContent || "").trim() : (items.length + " Modül");
       if (countEl && !header.querySelector(".mg-toggle-pill")) {
         var right = document.createElement("span");
         right.className = "mg-head-right";
@@ -16759,46 +16977,36 @@ textarea {
         right.appendChild(countEl);
         var pill = document.createElement("span");
         pill.className = "mg-toggle-pill";
-        pill.innerHTML = '<span class="mg-toggle-txt">Aç</span> <span class="mg-chevron">▾</span>';
+        pill.innerHTML = '<span class="mg-toggle-txt">Aç</span> <span class="mg-chevron">›</span>';
         right.appendChild(pill);
       }
 
+      var catKey = "cat_" + i;
+      catRegistry[catKey] = {
+        key: catKey,
+        title: rawCatTitle,
+        sub: subText,
+        iconCls: iconCls,
+        iconSvg: iconSvg,
+        countText: countTxt,
+        homeList: list
+      };
+
       header.setAttribute("role", "button");
       header.setAttribute("tabindex", "0");
-      header.setAttribute("aria-expanded", "false");
-
-      (function(targetCard, targetHeader) {
-        function syncLabels() {
-          for (var j = 0; j < multiCards.length; j++) {
-            var isOp = multiCards[j].classList.contains("mg-open");
-            var h = multiCards[j].querySelector(".menu-group-header");
-            var tx = multiCards[j].querySelector(".mg-toggle-txt");
-            if (h) h.setAttribute("aria-expanded", isOp ? "true" : "false");
-            if (tx) tx.textContent = isOp ? "Kapat" : "Aç";
-          }
-        }
-        function toggle() {
-          var willOpen = !targetCard.classList.contains("mg-open");
-          for (var j = 0; j < multiCards.length; j++) {
-            multiCards[j].classList.remove("mg-open");
-          }
-          if (willOpen) targetCard.classList.add("mg-open");
-          syncLabels();
-        }
-        targetHeader.addEventListener("click", toggle);
-        targetHeader.addEventListener("keydown", function(e) {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggle();
-          }
+      (function(key) {
+        header.addEventListener("click", function() { window.openCategoryScreen(key, false); });
+        header.addEventListener("keydown", function(e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); window.openCategoryScreen(key, false); }
         });
-      })(card, header);
+      })(catKey);
     }
   }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initHomeMenuAccordion);
+    document.addEventListener("DOMContentLoaded", initHomeMenuCategories);
   } else {
-    initHomeMenuAccordion();
+    initHomeMenuCategories();
   }
 })();
 </script>
