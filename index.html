@@ -4914,7 +4914,7 @@ textarea {
 
       "view-category": { title: "Kategori", sub: "Modül seçin" },
 
-      "view-freq":  { title: "TRT Frekans & İstasyon", sub: "81 İl • Çukurova Hazır • Canlı RTÜK" },
+      "view-freq":  { title: "TRT Frekans & İstasyon", sub: "81 İl • Çukurova & Ankara Hazır • Canlı RTÜK" },
 
       "view-rf":    { title: "Anten ve RF Kapsama", sub: "FSPL • Güç • Kablo • ERP • Kanal" },
       "view-tone":  { title: "Test Ton Üreteci & Osiloskop", sub: "1 kHz • Sweep • Gürültü • Mikrofon" },
@@ -9024,14 +9024,14 @@ textarea {
               <label for="fgRegionSelect">TRT Bölge</label>
               <select id="fgRegionSelect" onchange="window.fgOnRegionChange()">
                 <option value="Çukurova Bölge" selected>Çukurova Bölge (57 İstasyon • Hazır)</option>
-                <option value="Ankara Bölge">Ankara Bölge (Canlı RTÜK)</option>
+                <option value="Ankara Bölge">Ankara Bölge (143 İstasyon • Hazır)</option>
                 <option value="Antalya Bölge">Antalya Bölge (Canlı RTÜK)</option>
                 <option value="Diyarbakır Bölge">Diyarbakır Bölge (Canlı RTÜK)</option>
                 <option value="Erzurum Bölge">Erzurum Bölge (Canlı RTÜK)</option>
                 <option value="İstanbul Bölge">İstanbul Bölge (Canlı RTÜK)</option>
                 <option value="İzmir Bölge">İzmir Bölge (Canlı RTÜK)</option>
                 <option value="Trabzon Bölge">Trabzon Bölge (Canlı RTÜK)</option>
-                <option value="ALL">Tümü (81 İl)</option>
+                <option value="ALL">Tümü (81 İl • 200 Hazır)</option>
               </select>
             </div>
 
@@ -9133,7 +9133,7 @@ textarea {
             </div>
             <label for="fgRevProv">İl Filtresi (Opsiyonel)</label>
             <select id="fgRevProv" onchange="window.fgSearchByFreq()">
-              <option value="">Tüm Çukurova İlleri (15 İl / Bölge)</option>
+              <option value="">Tüm Hazır Bölgeler (Çukurova + Ankara • 200)</option>
             </select>
             <div class="tag-chips">
               <button type="button" class="chip-btn" onclick="window.fgQuickFreq('91.1')">91.1 MHz</button>
@@ -9144,7 +9144,7 @@ textarea {
             </div>
             <div class="fg-count-bar">
               <span id="fgRevCount">-</span>
-              <button type="button" class="rds-mini-btn" onclick="window.fgJumpToLiveWithFreq()">81 İl RTÜK'te Ara →</button>
+              <button type="button" class="rds-mini-btn" onclick="window.fgJumpToLiveWithFreq()">81 İl RTÜK\'te Ara →</button>
             </div>
             <div id="fgRevResults"></div>
           </div>
@@ -15957,10 +15957,13 @@ textarea {
 <script>
 (function() {
   "use strict";
-  var CUKUROVA_DB = [{"il":"ADANA","ilce":"Merkez / Davudi Dağ","ad":"ADANA TV-DAVUDİ DAĞ","adres":"TRT ADANA TV-DAVUDİ DAĞ Verici İstasyonu, Merkez / Davudi Dağ, ADANA","frekanslar":{"TRT Radyo 1":"105.1","TRT FM":"92.5","TRT Radyo 3":"89.2","TRT Türkü":"99.7","TRT Nağme":"96.7","TRT Radyo Haber":"102.4","Diyanet Radyo":"98.7","Diyanet Risalet":"107.0","Diyanet Kur'an":"102.2"}},{"il":"ADANA","ilce":"Aladağ","ad":"ALADAĞ","adres":"TRT ALADAĞ Verici İstasyonu, Aladağ, ADANA","frekanslar":{"TRT Radyo 1":"88.2","TRT FM":"91.4","TRT Nağme":"96.8","TRT Türkü":"93.8"}},{"il":"ADANA","ilce":"Feke","ad":"FEKE 2","adres":"TRT FEKE 2 Verici İstasyonu, Feke, ADANA","frekanslar":{"TRT Radyo 1":"98.1","TRT FM":"89.0","TRT Nağme":"93.1","TRT Türkü":"95.1"}},{"il":"ADANA","ilce":"Kozan","ad":"KOZAN","adres":"TRT KOZAN Verici İstasyonu, Kozan, ADANA","frekanslar":{"TRT Radyo 1":"89.8","TRT FM":"92.7","TRT Nağme":"94.0"}},{"il":"ADANA","ilce":"Pozantı","ad":"POZANTI RL","adres":"TRT POZANTI RL Verici İstasyonu, Pozantı, ADANA","frekanslar":{"TRT Radyo 1":"98.7","TRT FM":"94.7","TRT Nağme":"101.3","TRT Türkü":"93.1"}},{"il":"ADANA","ilce":"Saimbeyli","ad":"SAİMBEYLİ","adres":"TRT SAİMBEYLİ Verici İstasyonu, Saimbeyli, ADANA","frekanslar":{"TRT Radyo 1":"87.9","TRT FM":"89.9","TRT Nağme":"91.9","TRT Türkü":"93.9"}},{"il":"ADIYAMAN","ilce":"Gölbaşı","ad":"GÖLBAŞI","adres":"TRT GÖLBAŞI Verici İstasyonu, Gölbaşı, ADIYAMAN","frekanslar":{"TRT Radyo 1":"90.3","TRT FM":"92.3","TRT Nağme":"97.9","TRT Türkü":"99.9"}},{"il":"AKSARAY","ilce":"Merkez","ad":"AKSARAY","adres":"TRT AKSARAY Verici İstasyonu, Merkez, AKSARAY","frekanslar":{"TRT Radyo 1":"88.5","TRT FM":"91.5","TRT Radyo 3":"96.1","TRT Nağme":"93.9","TRT Türkü":"100.5","TRT Radyo Haber":"102.0","Diyanet Radyo":"107.3","Diyanet Kur'an":"94.7"}},{"il":"AKSARAY","ilce":"Güzelyurt","ad":"GÜZELYURT","adres":"TRT GÜZELYURT Verici İstasyonu, Güzelyurt, AKSARAY","frekanslar":{"TRT Radyo 1":"87.7","TRT FM":"91.1","TRT Nağme":"89.5","TRT Türkü":"92.3"}},{"il":"GAZİANTEP","ilce":"Hacıbaba","ad":"HACIBABA","adres":"TRT HACIBABA Verici İstasyonu, Hacıbaba, GAZİANTEP","frekanslar":{"TRT FM":"87.7"}},{"il":"GAZİANTEP","ilce":"Nizip / Taştepe","ad":"NİZİP/TAŞTEPE","adres":"TRT NİZİP/TAŞTEPE Verici İstasyonu, Nizip / Taştepe, GAZİANTEP","frekanslar":{"TRT Radyo 1":"96.3","TRT FM":"89.1","TRT Türkü":"94.3","TRT Nağme":"107.8","TRT Kürdi":"103.5"}},{"il":"GAZİANTEP","ilce":"Şahinbey / Sofdağı","ad":"SOFDAĞI","adres":"TRT SOFDAĞI Verici İstasyonu, Şahinbey / Sofdağı, GAZİANTEP","frekanslar":{"TRT Radyo 1":"92.0","TRT FM":"97.6","TRT Radyo 3":"95.2","TRT Nağme":"102.2","TRT Türkü":"101.9","TRT Radyo Haber":"100.7","TRT Kürdi":"88.6","Diyanet Radyo":"107.8","Diyanet Risalet":"88.0","Diyanet Kur'an":"99.7"}},{"il":"HATAY","ilce":"Hassa / Akbez","ad":"AKBEZ","adres":"TRT AKBEZ Verici İstasyonu, Hassa / Akbez, HATAY","frekanslar":{"TRT FM":"94.8"}},{"il":"HATAY","ilce":"Hassa","ad":"HASSA","adres":"TRT HASSA Verici İstasyonu, Hassa, HATAY","frekanslar":{"TRT Radyo 1":"104.5","TRT FM":"102.5"}},{"il":"HATAY","ilce":"Antakya / Çobandede","ad":"HATAY TV-ÇOBANDEDE","adres":"TRT HATAY TV-ÇOBANDEDE Verici İstasyonu, Antakya / Çobandede, HATAY","frekanslar":{"TRT Radyo 1":"93.6","TRT FM":"91.2","TRT Nağme":"100.0","TRT Türkü":"88.0","TRT Radyo Haber":"103.5","TRT Kürdi":"96.9","TRT Arabi":"90.3","Diyanet Radyo":"107.6"}},{"il":"HATAY","ilce":"Yayladağı 1","ad":"YAYLADAĞ 1","adres":"TRT YAYLADAĞ 1 Verici İstasyonu, Yayladağı 1, HATAY","frekanslar":{"TRT Radyo 1":"89.6","TRT FM":"91.6","TRT Nağme":"94.0","TRT Türkü":"97.8","Diyanet Radyo":"99.5","Diyanet Risalet":"103.7","Diyanet Kur'an":"100.3"}},{"il":"HATAY","ilce":"Yayladağı 2","ad":"YAYLADAĞ 2","adres":"TRT YAYLADAĞ 2 Verici İstasyonu, Yayladağı 2, HATAY","frekanslar":{"TRT Radyo 1":"100.8","TRT FM":"102.8"}},{"il":"KAHRAMANMARAŞ","ilce":"Afşin","ad":"AFŞİN","adres":"TRT AFŞİN Verici İstasyonu, Afşin, KAHRAMANMARAŞ","frekanslar":{"TRT FM":"92.7"}},{"il":"KAHRAMANMARAŞ","ilce":"Merkez / Ahırdağ","ad":"AHIRDAĞ","adres":"TRT AHIRDAĞ Verici İstasyonu, Merkez / Ahırdağ, KAHRAMANMARAŞ","frekanslar":{"TRT FM":"105.8"}},{"il":"KAHRAMANMARAŞ","ilce":"Çağlayancerit","ad":"ÇAĞLAYANCERİT","adres":"TRT ÇAĞLAYANCERİT Verici İstasyonu, Çağlayancerit, KAHRAMANMARAŞ","frekanslar":{"TRT FM":"103.7"}},{"il":"KAHRAMANMARAŞ","ilce":"Göksun","ad":"GÖKSUN","adres":"TRT GÖKSUN Verici İstasyonu, Göksun, KAHRAMANMARAŞ","frekanslar":{"TRT Radyo 1":"98.0","TRT FM":"102.7","TRT Türkü":"93.0"}},{"il":"KAHRAMANMARAŞ","ilce":"Tavşansırtı","ad":"TAVŞANSIRTI","adres":"TRT TAVŞANSIRTI Verici İstasyonu, Tavşansırtı, KAHRAMANMARAŞ","frekanslar":{"TRT Radyo 1":"99.8","TRT FM":"88.2","TRT Nağme":"107.9","TRT Türkü":"87.8","TRT Radyo Haber":"107.6","Diyanet Radyo":"102.3","Diyanet Risalet":"98.7","Diyanet Kur'an":"95.4"}},{"il":"KARAMAN","ilce":"Ermenek / Yumrutepe","ad":"ERMENEK R/L-YUMRUTEPE","adres":"TRT ERMENEK R/L-YUMRUTEPE Verici İstasyonu, Ermenek / Yumrutepe, KARAMAN","frekanslar":{"TRT FM":"89.5"}},{"il":"KARAMAN","ilce":"Merkez / Karadağ","ad":"KARADAĞ","adres":"TRT KARADAĞ Verici İstasyonu, Merkez / Karadağ, KARAMAN","frekanslar":{"TRT Radyo 1":"96.4","TRT FM":"98.6","TRT Radyo 3":"97.2","TRT Nağme":"106.5","TRT Türkü":"90.8","TRT Radyo Haber":"102.3","Diyanet Radyo":"96.1","Diyanet Kur'an":"88.3"}},{"il":"KARAMAN","ilce":"Sarıveliler","ad":"SARIVELİLER","adres":"TRT SARIVELİLER Verici İstasyonu, Sarıveliler, KARAMAN","frekanslar":{"TRT FM":"95.0"}},{"il":"KARAMAN","ilce":"Seydidede Tepe","ad":"SEYDİDEDE TEPE","adres":"TRT SEYDİDEDE TEPE Verici İstasyonu, Seydidede Tepe, KARAMAN","frekanslar":{"TRT Radyo 1":"103.8","TRT FM":"90.3","TRT Türkü":"93.8"}},{"il":"KAYSERİ","ilce":"Çağşak","ad":"ÇAĞŞAK","adres":"TRT ÇAĞŞAK Verici İstasyonu, Çağşak, KAYSERİ","frekanslar":{"TRT FM":"95.1"}},{"il":"KAYSERİ","ilce":"Sarız","ad":"SARIZ","adres":"TRT SARIZ Verici İstasyonu, Sarız, KAYSERİ","frekanslar":{"TRT Radyo 1":"97.5","TRT FM":"95.1"}},{"il":"KAYSERİ","ilce":"Yeşilkent","ad":"YEŞİLKENT","adres":"TRT YEŞİLKENT Verici İstasyonu, Yeşilkent, KAYSERİ","frekanslar":{"TRT Radyo 1":"107.3","TRT FM":"105.0","TRT Türkü":"102.5"}},{"il":"KIBRIS","ilce":"Girne","ad":"GİRNE","adres":"TRT GİRNE Verici İstasyonu, Girne, KIBRIS","frekanslar":{"TRT Radyo 1":"103.8","TRT FM":"101.5"}},{"il":"KİLİS","ilce":"Merkez R/L","ad":"KİLİS R/L","adres":"TRT KİLİS R/L Verici İstasyonu, Merkez R/L, KİLİS","frekanslar":{"TRT Nağme":"88.8","TRT Kürdi":"103.8","Diyanet Radyo":"104.8","Diyanet Kur'an":"107.3"}},{"il":"KİLİS","ilce":"Merkez","ad":"KİLİS","adres":"TRT KİLİS Verici İstasyonu, Merkez, KİLİS","frekanslar":{"TRT Radyo 1":"94.4","TRT FM":"90.8","TRT Türkü":"98.3","TRT Radyo Haber":"89.7"}},{"il":"KONYA","ilce":"Merkez / Akyokuş","ad":"AKYOKUŞ","adres":"TRT AKYOKUŞ Verici İstasyonu, Merkez / Akyokuş, KONYA","frekanslar":{"TRT Radyo 1":"103.2","TRT FM":"90.5","TRT Nağme":"92.9","TRT Türkü":"107.4","TRT Radyo Haber":"88.8","Diyanet Radyo":"96.1","Diyanet Risalet":"94.5","Diyanet Kur'an":"88.2"}},{"il":"KONYA","ilce":"Hadim","ad":"HADİM RL","adres":"TRT HADİM RL Verici İstasyonu, Hadim, KONYA","frekanslar":{"TRT Radyo 1":"94.0","TRT FM":"92.8","TRT Türkü":"88.0"}},{"il":"KONYA","ilce":"Halkapınar","ad":"HALKAPINAR","adres":"TRT HALKAPINAR Verici İstasyonu, Halkapınar, KONYA","frekanslar":{"TRT Radyo 1":"99.6","TRT FM":"101.3","TRT Nağme":"103.1","TRT Türkü":"104.2"}},{"il":"MERSİN","ilce":"Anamur","ad":"ANAMUR R/L","adres":"TRT ANAMUR R/L Verici İstasyonu, Anamur, MERSİN","frekanslar":{"TRT Radyo 1":"101.8","TRT FM":"106.8","TRT Nağme":"95.4","TRT Türkü":"104.1"}},{"il":"MERSİN","ilce":"Erdemli / Avgadı","ad":"AVGADI","adres":"TRT AVGADI Verici İstasyonu, Erdemli / Avgadı, MERSİN","frekanslar":{"TRT Radyo 1":"91.8","TRT FM":"94.5","TRT Türkü":"96.7"}},{"il":"MERSİN","ilce":"Aydıncık","ad":"AYDINCIK","adres":"TRT AYDINCIK Verici İstasyonu, Aydıncık, MERSİN","frekanslar":{"TRT Türkü":"95.1"}},{"il":"MERSİN","ilce":"Bozyazı","ad":"BOZYAZI","adres":"TRT BOZYAZI Verici İstasyonu, Bozyazı, MERSİN","frekanslar":{"TRT Türkü":"97.7"}},{"il":"MERSİN","ilce":"Toroslar / Gözne","ad":"GÖZNE","adres":"TRT GÖZNE Verici İstasyonu, Toroslar / Gözne, MERSİN","frekanslar":{"TRT Türkü":"93.0"}},{"il":"MERSİN","ilce":"Tarsus / Gülek","ad":"GÜLEK RL","adres":"TRT GÜLEK RL Verici İstasyonu, Tarsus / Gülek, MERSİN","frekanslar":{"TRT FM":"93.9"}},{"il":"MERSİN","ilce":"Gülnar","ad":"GÜLNAR","adres":"TRT GÜLNAR Verici İstasyonu, Gülnar, MERSİN","frekanslar":{"TRT Radyo 1":"93.2","TRT FM":"91.6","TRT Nağme":"95.4","TRT Türkü":"97.8"}},{"il":"MERSİN","ilce":"Hisardağı","ad":"HİSARDAĞI R/L","adres":"TRT HİSARDAĞI R/L Verici İstasyonu, Hisardağı, MERSİN","frekanslar":{"TRT FM":"98.4","TRT Radyo 1":"100.3"}},{"il":"MERSİN","ilce":"Kızlar Dağı","ad":"KIZLAR DAĞI","adres":"TRT KIZLAR DAĞI Verici İstasyonu, Kızlar Dağı, MERSİN","frekanslar":{"TRT Türkü":"97.0"}},{"il":"MERSİN","ilce":"Mezitli / Kocahamzalı","ad":"KOCAHAMZALI","adres":"TRT KOCAHAMZALI Verici İstasyonu, Mezitli / Kocahamzalı, MERSİN","frekanslar":{"TRT Radyo 1":"93.1","TRT FM":"90.0","TRT Radyo 3":"95.8","TRT Nağme":"102.1","TRT Türkü":"92.0","TRT Radyo Haber":"104.3","Diyanet Radyo":"103.5","Diyanet Risalet":"105.9","Diyanet Kur'an":"87.7"}},{"il":"MERSİN","ilce":"Mut / Sertavul","ad":"MUT-SERTAVUL","adres":"TRT MUT-SERTAVUL Verici İstasyonu, Mut / Sertavul, MERSİN","frekanslar":{"TRT FM":"93.0"}},{"il":"MERSİN","ilce":"Mut / Zeyker","ad":"MUT-ZEYKER","adres":"TRT MUT-ZEYKER Verici İstasyonu, Mut / Zeyker, MERSİN","frekanslar":{"TRT Radyo 1":"106.7","TRT FM":"99.9","TRT Nağme":"101.9","TRT Türkü":"97.9"}},{"il":"MERSİN","ilce":"Sandaldağ","ad":"SANDALDAĞ","adres":"TRT SANDALDAĞ Verici İstasyonu, Sandaldağ, MERSİN","frekanslar":{"TRT FM":"96.3"}},{"il":"MERSİN","ilce":"Silifke / Sarıcalar","ad":"SİLİFKE-SARICALAR","adres":"TRT SİLİFKE-SARICALAR Verici İstasyonu, Silifke / Sarıcalar, MERSİN","frekanslar":{"TRT Radyo 1":"102.2","TRT FM":"100.8","TRT Nağme":"103.2"}},{"il":"NİĞDE","ilce":"Başmakçı","ad":"BAŞMAKÇI","adres":"TRT BAŞMAKÇI Verici İstasyonu, Başmakçı, NİĞDE","frekanslar":{"TRT FM":"96.0"}},{"il":"NİĞDE","ilce":"Çamardı","ad":"ÇAMARDI","adres":"TRT ÇAMARDI Verici İstasyonu, Çamardı, NİĞDE","frekanslar":{"TRT Radyo 1":"101.5","TRT FM":"103.5"}},{"il":"NİĞDE","ilce":"Merkez / Güresentepe","ad":"NİĞDE TV-GÜRESENTEPE","adres":"TRT NİĞDE TV-GÜRESENTEPE Verici İstasyonu, Merkez / Güresentepe, NİĞDE","frekanslar":{"TRT Radyo 1":"90.0","TRT FM":"95.6","TRT Radyo 3":"96.3","TRT Nağme":"105.7","TRT Türkü":"93.2","TRT Radyo Haber":"89.5","Diyanet Radyo":"94.3","Diyanet Kur'an":"107.4"}},{"il":"NİĞDE","ilce":"Ulukışla","ad":"ULUKIŞLA RL","adres":"TRT ULUKIŞLA RL Verici İstasyonu, Ulukışla, NİĞDE","frekanslar":{"TRT Radyo 1":"88.4","TRT FM":"92.7","TRT Türkü":"94.4"}},{"il":"OSMANİYE","ilce":"Bahçe","ad":"BAHÇE","adres":"TRT BAHÇE Verici İstasyonu, Bahçe, OSMANİYE","frekanslar":{"TRT FM":"107.3","TRT Türkü":"93.3"}},{"il":"OSMANİYE","ilce":"K.İntilli","ad":"K.İNTİLLİ","adres":"TRT K.İNTİLLİ Verici İstasyonu, K.İntilli, OSMANİYE","frekanslar":{"TRT Radyo 1":"100.3","TRT FM":"94.4","TRT Nağme":"105.1","TRT Türkü":"107.1"}},{"il":"OSMANİYE","ilce":"Merkez / Ziyarettepe","ad":"OSMANİYE-ZİYARETTEPE","adres":"TRT OSMANİYE-ZİYARETTEPE Verici İstasyonu, Merkez / Ziyarettepe, OSMANİYE","frekanslar":{"TRT Radyo 1":"107.7","TRT FM":"91.0","TRT Nağme":"105.7","TRT Türkü":"103.7","TRT Radyo Haber":"102.7","Diyanet Radyo":"89.4","Diyanet Kur'an":"92.1"}},{"il":"ŞANLIURFA","ilce":"Suruç","ad":"SURUÇ","adres":"TRT SURUÇ Verici İstasyonu, Suruç, ŞANLIURFA","frekanslar":{"TRT Radyo 1":"90.4","TRT FM":"100.3","TRT Nağme":"89.8","TRT Türkü":"105.5","TRT Radyo Haber":"99.5","TRT Kürdi":"94.0","TRT Arabi":"96.2"}}];
+  var CUKUROVA_DB = [{"il":"ADANA","ilce":"Merkez / Davudi Dağ","ad":"ADANA TV-DAVUDİ DAĞ","adres":"TRT ADANA TV-DAVUDİ DAĞ Verici İstasyonu, Merkez / Davudi Dağ, ADANA","frekanslar":{"TRT Radyo 1":"105.1","TRT FM":"92.5","TRT Radyo 3":"89.2","TRT Türkü":"99.7","TRT Nağme":"96.7","TRT Radyo Haber":"102.4","Diyanet Radyo":"98.7","Diyanet Risalet":"107.0","Diyanet Kur'an":"102.2"},"bolge":"Çukurova Bölge"},{"il":"ADANA","ilce":"Aladağ","ad":"ALADAĞ","adres":"TRT ALADAĞ Verici İstasyonu, Aladağ, ADANA","frekanslar":{"TRT Radyo 1":"88.2","TRT FM":"91.4","TRT Nağme":"96.8","TRT Türkü":"93.8"},"bolge":"Çukurova Bölge"},{"il":"ADANA","ilce":"Feke","ad":"FEKE 2","adres":"TRT FEKE 2 Verici İstasyonu, Feke, ADANA","frekanslar":{"TRT Radyo 1":"98.1","TRT FM":"89.0","TRT Nağme":"93.1","TRT Türkü":"95.1"},"bolge":"Çukurova Bölge"},{"il":"ADANA","ilce":"Kozan","ad":"KOZAN","adres":"TRT KOZAN Verici İstasyonu, Kozan, ADANA","frekanslar":{"TRT Radyo 1":"89.8","TRT FM":"92.7","TRT Nağme":"94.0"},"bolge":"Çukurova Bölge"},{"il":"ADANA","ilce":"Pozantı","ad":"POZANTI RL","adres":"TRT POZANTI RL Verici İstasyonu, Pozantı, ADANA","frekanslar":{"TRT Radyo 1":"98.7","TRT FM":"94.7","TRT Nağme":"101.3","TRT Türkü":"93.1"},"bolge":"Çukurova Bölge"},{"il":"ADANA","ilce":"Saimbeyli","ad":"SAİMBEYLİ","adres":"TRT SAİMBEYLİ Verici İstasyonu, Saimbeyli, ADANA","frekanslar":{"TRT Radyo 1":"87.9","TRT FM":"89.9","TRT Nağme":"91.9","TRT Türkü":"93.9"},"bolge":"Çukurova Bölge"},{"il":"ADIYAMAN","ilce":"Gölbaşı","ad":"GÖLBAŞI","adres":"TRT GÖLBAŞI Verici İstasyonu, Gölbaşı, ADIYAMAN","frekanslar":{"TRT Radyo 1":"90.3","TRT FM":"92.3","TRT Nağme":"97.9","TRT Türkü":"99.9"},"bolge":"Çukurova Bölge"},{"il":"AKSARAY","ilce":"Merkez","ad":"AKSARAY","adres":"TRT AKSARAY Verici İstasyonu, Merkez, AKSARAY","frekanslar":{"TRT Radyo 1":"88.5","TRT FM":"91.5","TRT Radyo 3":"96.1","TRT Nağme":"93.9","TRT Türkü":"100.5","TRT Radyo Haber":"102.0","Diyanet Radyo":"107.3","Diyanet Kur'an":"94.7"},"bolge":"Çukurova Bölge"},{"il":"AKSARAY","ilce":"Güzelyurt","ad":"GÜZELYURT","adres":"TRT GÜZELYURT Verici İstasyonu, Güzelyurt, AKSARAY","frekanslar":{"TRT Radyo 1":"87.7","TRT FM":"91.1","TRT Nağme":"89.5","TRT Türkü":"92.3"},"bolge":"Çukurova Bölge"},{"il":"GAZİANTEP","ilce":"Hacıbaba","ad":"HACIBABA","adres":"TRT HACIBABA Verici İstasyonu, Hacıbaba, GAZİANTEP","frekanslar":{"TRT FM":"87.7"},"bolge":"Çukurova Bölge"},{"il":"GAZİANTEP","ilce":"Nizip / Taştepe","ad":"NİZİP/TAŞTEPE","adres":"TRT NİZİP/TAŞTEPE Verici İstasyonu, Nizip / Taştepe, GAZİANTEP","frekanslar":{"TRT Radyo 1":"96.3","TRT FM":"89.1","TRT Türkü":"94.3","TRT Nağme":"107.8","TRT Kürdi":"103.5"},"bolge":"Çukurova Bölge"},{"il":"GAZİANTEP","ilce":"Şahinbey / Sofdağı","ad":"SOFDAĞI","adres":"TRT SOFDAĞI Verici İstasyonu, Şahinbey / Sofdağı, GAZİANTEP","frekanslar":{"TRT Radyo 1":"92.0","TRT FM":"97.6","TRT Radyo 3":"95.2","TRT Nağme":"102.2","TRT Türkü":"101.9","TRT Radyo Haber":"100.7","TRT Kürdi":"88.6","Diyanet Radyo":"107.8","Diyanet Risalet":"88.0","Diyanet Kur'an":"99.7"},"bolge":"Çukurova Bölge"},{"il":"HATAY","ilce":"Hassa / Akbez","ad":"AKBEZ","adres":"TRT AKBEZ Verici İstasyonu, Hassa / Akbez, HATAY","frekanslar":{"TRT FM":"94.8"},"bolge":"Çukurova Bölge"},{"il":"HATAY","ilce":"Hassa","ad":"HASSA","adres":"TRT HASSA Verici İstasyonu, Hassa, HATAY","frekanslar":{"TRT Radyo 1":"104.5","TRT FM":"102.5"},"bolge":"Çukurova Bölge"},{"il":"HATAY","ilce":"Antakya / Çobandede","ad":"HATAY TV-ÇOBANDEDE","adres":"TRT HATAY TV-ÇOBANDEDE Verici İstasyonu, Antakya / Çobandede, HATAY","frekanslar":{"TRT Radyo 1":"93.6","TRT FM":"91.2","TRT Nağme":"100.0","TRT Türkü":"88.0","TRT Radyo Haber":"103.5","TRT Kürdi":"96.9","TRT Arabi":"90.3","Diyanet Radyo":"107.6"},"bolge":"Çukurova Bölge"},{"il":"HATAY","ilce":"Yayladağı 1","ad":"YAYLADAĞ 1","adres":"TRT YAYLADAĞ 1 Verici İstasyonu, Yayladağı 1, HATAY","frekanslar":{"TRT Radyo 1":"89.6","TRT FM":"91.6","TRT Nağme":"94.0","TRT Türkü":"97.8","Diyanet Radyo":"99.5","Diyanet Risalet":"103.7","Diyanet Kur'an":"100.3"},"bolge":"Çukurova Bölge"},{"il":"HATAY","ilce":"Yayladağı 2","ad":"YAYLADAĞ 2","adres":"TRT YAYLADAĞ 2 Verici İstasyonu, Yayladağı 2, HATAY","frekanslar":{"TRT Radyo 1":"100.8","TRT FM":"102.8"},"bolge":"Çukurova Bölge"},{"il":"KAHRAMANMARAŞ","ilce":"Afşin","ad":"AFŞİN","adres":"TRT AFŞİN Verici İstasyonu, Afşin, KAHRAMANMARAŞ","frekanslar":{"TRT FM":"92.7"},"bolge":"Çukurova Bölge"},{"il":"KAHRAMANMARAŞ","ilce":"Merkez / Ahırdağ","ad":"AHIRDAĞ","adres":"TRT AHIRDAĞ Verici İstasyonu, Merkez / Ahırdağ, KAHRAMANMARAŞ","frekanslar":{"TRT FM":"105.8"},"bolge":"Çukurova Bölge"},{"il":"KAHRAMANMARAŞ","ilce":"Çağlayancerit","ad":"ÇAĞLAYANCERİT","adres":"TRT ÇAĞLAYANCERİT Verici İstasyonu, Çağlayancerit, KAHRAMANMARAŞ","frekanslar":{"TRT FM":"103.7"},"bolge":"Çukurova Bölge"},{"il":"KAHRAMANMARAŞ","ilce":"Göksun","ad":"GÖKSUN","adres":"TRT GÖKSUN Verici İstasyonu, Göksun, KAHRAMANMARAŞ","frekanslar":{"TRT Radyo 1":"98.0","TRT FM":"102.7","TRT Türkü":"93.0"},"bolge":"Çukurova Bölge"},{"il":"KAHRAMANMARAŞ","ilce":"Tavşansırtı","ad":"TAVŞANSIRTI","adres":"TRT TAVŞANSIRTI Verici İstasyonu, Tavşansırtı, KAHRAMANMARAŞ","frekanslar":{"TRT Radyo 1":"99.8","TRT FM":"88.2","TRT Nağme":"107.9","TRT Türkü":"87.8","TRT Radyo Haber":"107.6","Diyanet Radyo":"102.3","Diyanet Risalet":"98.7","Diyanet Kur'an":"95.4"},"bolge":"Çukurova Bölge"},{"il":"KARAMAN","ilce":"Ermenek / Yumrutepe","ad":"ERMENEK R/L-YUMRUTEPE","adres":"TRT ERMENEK R/L-YUMRUTEPE Verici İstasyonu, Ermenek / Yumrutepe, KARAMAN","frekanslar":{"TRT FM":"89.5"},"bolge":"Çukurova Bölge"},{"il":"KARAMAN","ilce":"Merkez / Karadağ","ad":"KARADAĞ","adres":"TRT KARADAĞ Verici İstasyonu, Merkez / Karadağ, KARAMAN","frekanslar":{"TRT Radyo 1":"96.4","TRT FM":"98.6","TRT Radyo 3":"97.2","TRT Nağme":"106.5","TRT Türkü":"90.8","TRT Radyo Haber":"102.3","Diyanet Radyo":"96.1","Diyanet Kur'an":"88.3"},"bolge":"Çukurova Bölge"},{"il":"KARAMAN","ilce":"Sarıveliler","ad":"SARIVELİLER","adres":"TRT SARIVELİLER Verici İstasyonu, Sarıveliler, KARAMAN","frekanslar":{"TRT FM":"95.0"},"bolge":"Çukurova Bölge"},{"il":"KARAMAN","ilce":"Seydidede Tepe","ad":"SEYDİDEDE TEPE","adres":"TRT SEYDİDEDE TEPE Verici İstasyonu, Seydidede Tepe, KARAMAN","frekanslar":{"TRT Radyo 1":"103.8","TRT FM":"90.3","TRT Türkü":"93.8"},"bolge":"Çukurova Bölge"},{"il":"KAYSERİ","ilce":"Çağşak","ad":"ÇAĞŞAK","adres":"TRT ÇAĞŞAK Verici İstasyonu, Çağşak, KAYSERİ","frekanslar":{"TRT FM":"95.1"},"bolge":"Çukurova Bölge"},{"il":"KAYSERİ","ilce":"Sarız","ad":"SARIZ","adres":"TRT SARIZ Verici İstasyonu, Sarız, KAYSERİ","frekanslar":{"TRT Radyo 1":"97.5","TRT FM":"95.1"},"bolge":"Çukurova Bölge"},{"il":"KAYSERİ","ilce":"Yeşilkent","ad":"YEŞİLKENT","adres":"TRT YEŞİLKENT Verici İstasyonu, Yeşilkent, KAYSERİ","frekanslar":{"TRT Radyo 1":"107.3","TRT FM":"105.0","TRT Türkü":"102.5"},"bolge":"Çukurova Bölge"},{"il":"KIBRIS","ilce":"Girne","ad":"GİRNE","adres":"TRT GİRNE Verici İstasyonu, Girne, KIBRIS","frekanslar":{"TRT Radyo 1":"103.8","TRT FM":"101.5"},"bolge":"Çukurova Bölge"},{"il":"KİLİS","ilce":"Merkez R/L","ad":"KİLİS R/L","adres":"TRT KİLİS R/L Verici İstasyonu, Merkez R/L, KİLİS","frekanslar":{"TRT Nağme":"88.8","TRT Kürdi":"103.8","Diyanet Radyo":"104.8","Diyanet Kur'an":"107.3"},"bolge":"Çukurova Bölge"},{"il":"KİLİS","ilce":"Merkez","ad":"KİLİS","adres":"TRT KİLİS Verici İstasyonu, Merkez, KİLİS","frekanslar":{"TRT Radyo 1":"94.4","TRT FM":"90.8","TRT Türkü":"98.3","TRT Radyo Haber":"89.7"},"bolge":"Çukurova Bölge"},{"il":"KONYA","ilce":"Merkez / Akyokuş","ad":"AKYOKUŞ","adres":"TRT AKYOKUŞ Verici İstasyonu, Merkez / Akyokuş, KONYA","frekanslar":{"TRT Radyo 1":"103.2","TRT FM":"90.5","TRT Nağme":"92.9","TRT Türkü":"107.4","TRT Radyo Haber":"88.8","Diyanet Radyo":"96.1","Diyanet Risalet":"94.5","Diyanet Kur'an":"88.2"},"bolge":"Çukurova Bölge"},{"il":"KONYA","ilce":"Hadim","ad":"HADİM RL","adres":"TRT HADİM RL Verici İstasyonu, Hadim, KONYA","frekanslar":{"TRT Radyo 1":"94.0","TRT FM":"92.8","TRT Türkü":"88.0"},"bolge":"Çukurova Bölge"},{"il":"KONYA","ilce":"Halkapınar","ad":"HALKAPINAR","adres":"TRT HALKAPINAR Verici İstasyonu, Halkapınar, KONYA","frekanslar":{"TRT Radyo 1":"99.6","TRT FM":"101.3","TRT Nağme":"103.1","TRT Türkü":"104.2"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Anamur","ad":"ANAMUR R/L","adres":"TRT ANAMUR R/L Verici İstasyonu, Anamur, MERSİN","frekanslar":{"TRT Radyo 1":"101.8","TRT FM":"106.8","TRT Nağme":"95.4","TRT Türkü":"104.1"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Erdemli / Avgadı","ad":"AVGADI","adres":"TRT AVGADI Verici İstasyonu, Erdemli / Avgadı, MERSİN","frekanslar":{"TRT Radyo 1":"91.8","TRT FM":"94.5","TRT Türkü":"96.7"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Aydıncık","ad":"AYDINCIK","adres":"TRT AYDINCIK Verici İstasyonu, Aydıncık, MERSİN","frekanslar":{"TRT Türkü":"95.1"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Bozyazı","ad":"BOZYAZI","adres":"TRT BOZYAZI Verici İstasyonu, Bozyazı, MERSİN","frekanslar":{"TRT Türkü":"97.7"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Toroslar / Gözne","ad":"GÖZNE","adres":"TRT GÖZNE Verici İstasyonu, Toroslar / Gözne, MERSİN","frekanslar":{"TRT Türkü":"93.0"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Tarsus / Gülek","ad":"GÜLEK RL","adres":"TRT GÜLEK RL Verici İstasyonu, Tarsus / Gülek, MERSİN","frekanslar":{"TRT FM":"93.9"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Gülnar","ad":"GÜLNAR","adres":"TRT GÜLNAR Verici İstasyonu, Gülnar, MERSİN","frekanslar":{"TRT Radyo 1":"93.2","TRT FM":"91.6","TRT Nağme":"95.4","TRT Türkü":"97.8"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Hisardağı","ad":"HİSARDAĞI R/L","adres":"TRT HİSARDAĞI R/L Verici İstasyonu, Hisardağı, MERSİN","frekanslar":{"TRT FM":"98.4","TRT Radyo 1":"100.3"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Kızlar Dağı","ad":"KIZLAR DAĞI","adres":"TRT KIZLAR DAĞI Verici İstasyonu, Kızlar Dağı, MERSİN","frekanslar":{"TRT Türkü":"97.0"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Mezitli / Kocahamzalı","ad":"KOCAHAMZALI","adres":"TRT KOCAHAMZALI Verici İstasyonu, Mezitli / Kocahamzalı, MERSİN","frekanslar":{"TRT Radyo 1":"93.1","TRT FM":"90.0","TRT Radyo 3":"95.8","TRT Nağme":"102.1","TRT Türkü":"92.0","TRT Radyo Haber":"104.3","Diyanet Radyo":"103.5","Diyanet Risalet":"105.9","Diyanet Kur'an":"87.7"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Mut / Sertavul","ad":"MUT-SERTAVUL","adres":"TRT MUT-SERTAVUL Verici İstasyonu, Mut / Sertavul, MERSİN","frekanslar":{"TRT FM":"93.0"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Mut / Zeyker","ad":"MUT-ZEYKER","adres":"TRT MUT-ZEYKER Verici İstasyonu, Mut / Zeyker, MERSİN","frekanslar":{"TRT Radyo 1":"106.7","TRT FM":"99.9","TRT Nağme":"101.9","TRT Türkü":"97.9"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Sandaldağ","ad":"SANDALDAĞ","adres":"TRT SANDALDAĞ Verici İstasyonu, Sandaldağ, MERSİN","frekanslar":{"TRT FM":"96.3"},"bolge":"Çukurova Bölge"},{"il":"MERSİN","ilce":"Silifke / Sarıcalar","ad":"SİLİFKE-SARICALAR","adres":"TRT SİLİFKE-SARICALAR Verici İstasyonu, Silifke / Sarıcalar, MERSİN","frekanslar":{"TRT Radyo 1":"102.2","TRT FM":"100.8","TRT Nağme":"103.2"},"bolge":"Çukurova Bölge"},{"il":"NİĞDE","ilce":"Başmakçı","ad":"BAŞMAKÇI","adres":"TRT BAŞMAKÇI Verici İstasyonu, Başmakçı, NİĞDE","frekanslar":{"TRT FM":"96.0"},"bolge":"Çukurova Bölge"},{"il":"NİĞDE","ilce":"Çamardı","ad":"ÇAMARDI","adres":"TRT ÇAMARDI Verici İstasyonu, Çamardı, NİĞDE","frekanslar":{"TRT Radyo 1":"101.5","TRT FM":"103.5"},"bolge":"Çukurova Bölge"},{"il":"NİĞDE","ilce":"Merkez / Güresentepe","ad":"NİĞDE TV-GÜRESENTEPE","adres":"TRT NİĞDE TV-GÜRESENTEPE Verici İstasyonu, Merkez / Güresentepe, NİĞDE","frekanslar":{"TRT Radyo 1":"90.0","TRT FM":"95.6","TRT Radyo 3":"96.3","TRT Nağme":"105.7","TRT Türkü":"93.2","TRT Radyo Haber":"89.5","Diyanet Radyo":"94.3","Diyanet Kur'an":"107.4"},"bolge":"Çukurova Bölge"},{"il":"NİĞDE","ilce":"Ulukışla","ad":"ULUKIŞLA RL","adres":"TRT ULUKIŞLA RL Verici İstasyonu, Ulukışla, NİĞDE","frekanslar":{"TRT Radyo 1":"88.4","TRT FM":"92.7","TRT Türkü":"94.4"},"bolge":"Çukurova Bölge"},{"il":"OSMANİYE","ilce":"Bahçe","ad":"BAHÇE","adres":"TRT BAHÇE Verici İstasyonu, Bahçe, OSMANİYE","frekanslar":{"TRT FM":"107.3","TRT Türkü":"93.3"},"bolge":"Çukurova Bölge"},{"il":"OSMANİYE","ilce":"K.İntilli","ad":"K.İNTİLLİ","adres":"TRT K.İNTİLLİ Verici İstasyonu, K.İntilli, OSMANİYE","frekanslar":{"TRT Radyo 1":"100.3","TRT FM":"94.4","TRT Nağme":"105.1","TRT Türkü":"107.1"},"bolge":"Çukurova Bölge"},{"il":"OSMANİYE","ilce":"Merkez / Ziyarettepe","ad":"OSMANİYE-ZİYARETTEPE","adres":"TRT OSMANİYE-ZİYARETTEPE Verici İstasyonu, Merkez / Ziyarettepe, OSMANİYE","frekanslar":{"TRT Radyo 1":"107.7","TRT FM":"91.0","TRT Nağme":"105.7","TRT Türkü":"103.7","TRT Radyo Haber":"102.7","Diyanet Radyo":"89.4","Diyanet Kur'an":"92.1"},"bolge":"Çukurova Bölge"},{"il":"ŞANLIURFA","ilce":"Suruç","ad":"SURUÇ","adres":"TRT SURUÇ Verici İstasyonu, Suruç, ŞANLIURFA","frekanslar":{"TRT Radyo 1":"90.4","TRT FM":"100.3","TRT Nağme":"89.8","TRT Türkü":"105.5","TRT Radyo Haber":"99.5","TRT Kürdi":"94.0","TRT Arabi":"96.2"},"bolge":"Çukurova Bölge"}];
+  var ANKARA_DB = [{"il":"AFYONKARAHİSAR","ilce":"İscehisar","ad":"AFYON-III","adres":"TRT AFYON-III Verici İstasyonu, İscehisar, AFYONKARAHİSAR","frekanslar":{"TRT Radyo 1":"97.0","TRT FM":"93.0"},"bolge":"Ankara Bölge"},{"il":"AFYONKARAHİSAR","ilce":"Merkez","ad":"AFYON-II","adres":"TRT AFYON-II Verici İstasyonu, Merkez, AFYONKARAHİSAR","frekanslar":{"TRT Radyo 1":"104.0","TRT FM":"89.5","TRT Nağme":"94.0","TRT Türkü":"92.0","TRT Radyo Haber":"92.7"},"bolge":"Ankara Bölge"},{"il":"AFYONKARAHİSAR","ilce":"Sinanpaşa","ad":"PAŞAKÖY RL","adres":"TRT PAŞAKÖY RL Verici İstasyonu, Sinanpaşa, AFYONKARAHİSAR","frekanslar":{"TRT Radyo 1":"90.7","TRT FM":"93.7","TRT Nağme":"96.3","TRT Türkü":"103.0"},"bolge":"Ankara Bölge"},{"il":"AFYONKARAHİSAR","ilce":"Köroğlubeli","ad":"KÖROĞLUBELİ","adres":"TRT KÖROĞLUBELİ Verici İstasyonu, Köroğlubeli, AFYONKARAHİSAR","frekanslar":{"TRT FM":"88.3"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Ayaş","ad":"AYAŞ","adres":"TRT AYAŞ Verici İstasyonu, Ayaş, ANKARA","frekanslar":{"TRT Radyo 1":"97.8","TRT FM":"91.7","TRT Nağme":"89.1","TRT Türkü":"93.4"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Beypazarı","ad":"BEYPAZARI","adres":"TRT BEYPAZARI Verici İstasyonu, Beypazarı, ANKARA","frekanslar":{"TRT FM":"96.3"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Beypazarı","ad":"KARLIKTEPE RL","adres":"TRT KARLIKTEPE RL Verici İstasyonu, Beypazarı, ANKARA","frekanslar":{"TRT Radyo 1":"107.3","TRT FM":"105.0","TRT Nağme":"91.4","TRT Türkü":"102.5"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Çamlıdere","ad":"ÇAMLIDERE-II","adres":"TRT ÇAMLIDERE-II Verici İstasyonu, Çamlıdere, ANKARA","frekanslar":{"TRT FM":"91.1"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Çamlıdere","ad":"KUŞCULAR","adres":"TRT KUŞCULAR Verici İstasyonu, Çamlıdere, ANKARA","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Çamlıdere","ad":"SARIKAVAK","adres":"TRT SARIKAVAK Verici İstasyonu, Çamlıdere, ANKARA","frekanslar":{"TRT FM":"92.0"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Çamlıdere","ad":"CANKURTARAN","adres":"TRT CANKURTARAN Verici İstasyonu, Çamlıdere, ANKARA","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Çankaya","ad":"ANKARA","adres":"TRT ANKARA Verici İstasyonu, Çankaya, ANKARA","frekanslar":{"TRT FM":"100.3"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Çankaya","ad":"DİKMEN","adres":"TRT DİKMEN Verici İstasyonu, Çankaya, ANKARA","frekanslar":{"TRT Radyo 1":"93.3","TRT FM":"88.0","TRT Radyo 3":"91.2 / 103.6","TRT Nağme":"102.8","TRT Türkü":"98.6","TRT World Radio":"105.6","TRT Radyo Haber":"95.0"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Güdül","ad":"GÜDÜLSİVRİSİ","adres":"TRT GÜDÜLSİVRİSİ Verici İstasyonu, Güdül, ANKARA","frekanslar":{"TRT FM":"102.3"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Kızılcahamam","ad":"EĞERLİALVİRAN","adres":"TRT EĞERLİALVİRAN Verici İstasyonu, Kızılcahamam, ANKARA","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Kızılcahamam","ad":"KIZILCAHAMAM","adres":"TRT KIZILCAHAMAM Verici İstasyonu, Kızılcahamam, ANKARA","frekanslar":{"TRT Radyo 1":"92.7","TRT FM":"90.3","TRT Nağme":"88.4","TRT Türkü":"97.5"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Kızılcahamam","ad":"ÇELTİKÇİ-III","adres":"TRT ÇELTİKÇİ-III Verici İstasyonu, Kızılcahamam, ANKARA","frekanslar":{"TRT FM":"90.7"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Nallıhan","ad":"ÇAYIRHAN","adres":"TRT ÇAYIRHAN Verici İstasyonu, Nallıhan, ANKARA","frekanslar":{"TRT FM":"103.5"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Nallıhan","ad":"NALLIHAN","adres":"TRT NALLIHAN Verici İstasyonu, Nallıhan, ANKARA","frekanslar":{"TRT FM":"93.3"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Nallıhan","ad":"NALLIHAN RL","adres":"TRT NALLIHAN RL Verici İstasyonu, Nallıhan, ANKARA","frekanslar":{"TRT Nağme":"99.2","TRT Türkü":"97.1"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Şereflikoçhisar","ad":"ŞEREFLİKOÇHİSAR","adres":"TRT ŞEREFLİKOÇHİSAR Verici İstasyonu, Şereflikoçhisar, ANKARA","frekanslar":{"TRT Radyo 1":"97.5","TRT FM":"92.5","TRT Nağme":"102.0","TRT Türkü":"105.5"},"bolge":"Ankara Bölge"},{"il":"ANKARA","ilce":"Yenimahalle","ad":"YENİMAHALLE","adres":"TRT YENİMAHALLE Verici İstasyonu, Yenimahalle, ANKARA","frekanslar":{"TRT Türkü":"107.8"},"bolge":"Ankara Bölge"},{"il":"BARTIN","ilce":"Amasra","ad":"AMASRA","adres":"TRT AMASRA Verici İstasyonu, Amasra, BARTIN","frekanslar":{"TRT Radyo 1":"98.0","TRT FM":"102.5","TRT Nağme":"104.3","TRT Türkü":"106.5"},"bolge":"Ankara Bölge"},{"il":"BARTIN","ilce":"Merkez","ad":"İNKUMU","adres":"TRT İNKUMU Verici İstasyonu, Merkez, BARTIN","frekanslar":{"TRT FM":"97.4"},"bolge":"Ankara Bölge"},{"il":"BARTIN","ilce":"Kurucaşile","ad":"KURUCAŞİLE","adres":"TRT KURUCAŞİLE Verici İstasyonu, Kurucaşile, BARTIN","frekanslar":{"TRT Radyo 1":"102.8","TRT FM":"97.9","TRT Nağme":"106.2","TRT Türkü":"107.3"},"bolge":"Ankara Bölge"},{"il":"BARTIN","ilce":"Merkez","ad":"BARTIN","adres":"TRT BARTIN Verici İstasyonu, Merkez, BARTIN","frekanslar":{"TRT Radyo 1":"89.1","TRT FM":"91.1","TRT Nağme":"97.0","TRT Türkü":"95.1"},"bolge":"Ankara Bölge"},{"il":"BARTIN","ilce":"Ulus","ad":"ULUS","adres":"TRT ULUS Verici İstasyonu, Ulus, BARTIN","frekanslar":{"TRT Radyo 1":"92.7","TRT FM":"90.3","TRT Nağme":"94.7","TRT Türkü":"96.7"},"bolge":"Ankara Bölge"},{"il":"BOLU","ilce":"Gerede","ad":"GEREDE","adres":"TRT GEREDE Verici İstasyonu, Gerede, BOLU","frekanslar":{"TRT Radyo 1":"88.1","TRT FM":"94.1","TRT Nağme":"96.8","TRT Türkü":"99.8"},"bolge":"Ankara Bölge"},{"il":"BOLU","ilce":"Göynük","ad":"GÖYNÜK","adres":"TRT GÖYNÜK Verici İstasyonu, Göynük, BOLU","frekanslar":{"TRT Radyo 1":"94.3","TRT FM":"96.7"},"bolge":"Ankara Bölge"},{"il":"BOLU","ilce":"Göynük","ad":"KORUKAYA","adres":"TRT KORUKAYA Verici İstasyonu, Göynük, BOLU","frekanslar":{"TRT FM":"87.5"},"bolge":"Ankara Bölge"},{"il":"BOLU","ilce":"Mengen","ad":"MENGEN","adres":"TRT MENGEN Verici İstasyonu, Mengen, BOLU","frekanslar":{"TRT Radyo 1":"87.5","TRT FM":"92.3","TRT Nağme":"96.3","TRT Türkü":"99.7"},"bolge":"Ankara Bölge"},{"il":"BOLU","ilce":"Merkez","ad":"BOLU-II","adres":"TRT BOLU-II Verici İstasyonu, Merkez, BOLU","frekanslar":{"TRT Radyo 1":"89.6","TRT FM":"92.6","TRT Radyo 3":"94.8","TRT Nağme":"87.7","TRT Türkü":"98.9","TRT Radyo Haber":"88.6"},"bolge":"Ankara Bölge"},{"il":"BOLU","ilce":"Mudurnu","ad":"MUDURNU","adres":"TRT MUDURNU Verici İstasyonu, Mudurnu, BOLU","frekanslar":{"TRT Radyo 1":"91.0","TRT FM":"102.7","TRT Nağme":"95.2","TRT Türkü":"99.2"},"bolge":"Ankara Bölge"},{"il":"BOLU","ilce":"Mudurnu","ad":"TAŞKESTİ","adres":"TRT TAŞKESTİ Verici İstasyonu, Mudurnu, BOLU","frekanslar":{"TRT FM":"93.0"},"bolge":"Ankara Bölge"},{"il":"BOLU","ilce":"Seben","ad":"SEBEN","adres":"TRT SEBEN Verici İstasyonu, Seben, BOLU","frekanslar":{"TRT Radyo 1":"88.0","TRT FM":"97.5","TRT Nağme":"91.0","TRT Türkü":"99.8"},"bolge":"Ankara Bölge"},{"il":"BOLU","ilce":"Merkez","ad":"BALTALI","adres":"TRT BALTALI Verici İstasyonu, Merkez, BOLU","frekanslar":{"TRT FM":"102.3"},"bolge":"Ankara Bölge"},{"il":"ÇANKIRI","ilce":"Bayramören","ad":"BAYRAMÖREN","adres":"TRT BAYRAMÖREN Verici İstasyonu, Bayramören, ÇANKIRI","frekanslar":{"TRT FM":"93.5"},"bolge":"Ankara Bölge"},{"il":"ÇANKIRI","ilce":"Çerkeş","ad":"IŞIKDAĞI","adres":"TRT IŞIKDAĞI Verici İstasyonu, Çerkeş, ÇANKIRI","frekanslar":{"TRT Radyo 1":"94.0","TRT FM":"97.3"},"bolge":"Ankara Bölge"},{"il":"ÇANKIRI","ilce":"Eldivan","ad":"ELDİVAN","adres":"TRT ELDİVAN Verici İstasyonu, Eldivan, ÇANKIRI","frekanslar":{"TRT Radyo 1":"88.4","TRT FM":"91.6","TRT Nağme":"100.8","TRT Türkü":"98.8"},"bolge":"Ankara Bölge"},{"il":"ÇANKIRI","ilce":"Ilgaz","ad":"KASTAMONU","adres":"TRT KASTAMONU Verici İstasyonu, Ilgaz, ÇANKIRI","frekanslar":{"TRT Radyo 1":"93.2","TRT FM":"98.4","TRT Türkü":"90.0"},"bolge":"Ankara Bölge"},{"il":"ÇANKIRI","ilce":"Kurşunlu","ad":"KURŞUNLU","adres":"TRT KURŞUNLU Verici İstasyonu, Kurşunlu, ÇANKIRI","frekanslar":{"TRT Radyo 1":"94.5","TRT FM":"93.4","TRT Nağme":"96.5","TRT Türkü":"99.8"},"bolge":"Ankara Bölge"},{"il":"ÇANKIRI","ilce":"Merkez","ad":"ÇANKIRI","adres":"TRT ÇANKIRI Verici İstasyonu, Merkez, ÇANKIRI","frekanslar":{"TRT Radyo 1":"98.1","TRT FM":"100.5","TRT Nağme":"103.0","TRT Türkü":"106.3","TRT Radyo Haber":"107.7"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Alaca","ad":"ALACA","adres":"TRT ALACA Verici İstasyonu, Alaca, ÇORUM","frekanslar":{"TRT Radyo 1":"90.0","TRT FM":"93.1","TRT Nağme":"96.3","TRT Türkü":"98.7"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Dodurga","ad":"DODURGA","adres":"TRT DODURGA Verici İstasyonu, Dodurga, ÇORUM","frekanslar":{"TRT Radyo 1":"100.8","TRT FM":"93.5","TRT Nağme":"105.5","TRT Türkü":"102.8"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"İskilip","ad":"İSKİLİP","adres":"TRT İSKİLİP Verici İstasyonu, İskilip, ÇORUM","frekanslar":{"TRT Radyo 1":"89.2","TRT FM":"97.5","TRT Nağme":"92.0","TRT Türkü":"99.3"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Kargı","ad":"GÖKÇEDOĞAN","adres":"TRT GÖKÇEDOĞAN Verici İstasyonu, Kargı, ÇORUM","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Kargı","ad":"KARGI","adres":"TRT KARGI Verici İstasyonu, Kargı, ÇORUM","frekanslar":{"TRT Radyo 1":"103.0","TRT FM":"92.3","TRT Nağme":"94.3","TRT Türkü":"98.0"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Merkez","ad":"KARAÖREN RL","adres":"TRT KARAÖREN RL Verici İstasyonu, Merkez, ÇORUM","frekanslar":{"TRT Radyo 1":"105.7","TRT FM":"103.7","TRT Nağme":"101.2","TRT Türkü":"98.2","TRT Radyo Haber":"100.2"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Osmancık","ad":"OSMANCIK","adres":"TRT OSMANCIK Verici İstasyonu, Osmancık, ÇORUM","frekanslar":{"TRT FM":"92.9","TRT Nağme":"88.0","TRT Türkü":"97.1"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Sungurlu","ad":"DEMİRŞEYH","adres":"TRT DEMİRŞEYH Verici İstasyonu, Sungurlu, ÇORUM","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Sungurlu","ad":"EKMEKÇİ RL","adres":"TRT EKMEKÇİ RL Verici İstasyonu, Sungurlu, ÇORUM","frekanslar":{"TRT FM":"95.6"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Sungurlu","ad":"SUNGURLU","adres":"TRT SUNGURLU Verici İstasyonu, Sungurlu, ÇORUM","frekanslar":{"TRT Radyo 1":"104.3","TRT FM":"97.1","TRT Nağme":"106.2","TRT Türkü":"107.5"},"bolge":"Ankara Bölge"},{"il":"ÇORUM","ilce":"Bayat","ad":"BAYAT","adres":"TRT BAYAT Verici İstasyonu, Bayat, ÇORUM","frekanslar":{"TRT FM":"103.1","TRT Nağme":"89.0","TRT Türkü":"101.1"},"bolge":"Ankara Bölge"},{"il":"DÜZCE","ilce":"Merkez","ad":"DÜZCE-II","adres":"TRT DÜZCE-II Verici İstasyonu, Merkez, DÜZCE","frekanslar":{"TRT Radyo 1":"88.3","TRT FM":"98.3","TRT Nağme":"101.0","TRT Türkü":"91.3","TRT Radyo Haber":"105.3"},"bolge":"Ankara Bölge"},{"il":"DÜZCE","ilce":"Yığılca","ad":"YIĞILCA","adres":"TRT YIĞILCA Verici İstasyonu, Yığılca, DÜZCE","frekanslar":{"TRT Radyo 1":"102.3","TRT FM":"103.7","TRT Nağme":"90.3","TRT Türkü":"105.7"},"bolge":"Ankara Bölge"},{"il":"ESKİŞEHİR","ilce":"Merkez","ad":"ESKİŞEHİR","adres":"TRT ESKİŞEHİR Verici İstasyonu, Merkez, ESKİŞEHİR","frekanslar":{"TRT Radyo 1":"89.0","TRT FM":"96.8","TRT Radyo 3":"94.4","TRT Nağme":"107.8","TRT Türkü":"101.3","TRT Radyo Haber":"107.2"},"bolge":"Ankara Bölge"},{"il":"ESKİŞEHİR","ilce":"Mihalgazi","ad":"MİHALGAZİ","adres":"TRT MİHALGAZİ Verici İstasyonu, Mihalgazi, ESKİŞEHİR","frekanslar":{"TRT Radyo 1":"90.1","TRT FM":"92.1"},"bolge":"Ankara Bölge"},{"il":"ESKİŞEHİR","ilce":"Sivrihisar","ad":"SİVRİHİSAR","adres":"TRT SİVRİHİSAR Verici İstasyonu, Sivrihisar, ESKİŞEHİR","frekanslar":{"TRT Radyo 1":"90.2","TRT FM":"98.4","TRT Nağme":"96.2","TRT Türkü":"104.4"},"bolge":"Ankara Bölge"},{"il":"KARABÜK","ilce":"Eflani","ad":"EFLANİ","adres":"TRT EFLANİ Verici İstasyonu, Eflani, KARABÜK","frekanslar":{"TRT Radyo 1":"94.3","TRT FM":"92.3","TRT Nağme":"96.3","TRT Türkü":"98.1"},"bolge":"Ankara Bölge"},{"il":"KARABÜK","ilce":"Eskipazar","ad":"ESKİPAZAR","adres":"TRT ESKİPAZAR Verici İstasyonu, Eskipazar, KARABÜK","frekanslar":{"TRT FM":"90.3"},"bolge":"Ankara Bölge"},{"il":"KARABÜK","ilce":"Merkez","ad":"KARABÜK","adres":"TRT KARABÜK Verici İstasyonu, Merkez, KARABÜK","frekanslar":{"TRT Radyo 1":"100.0","TRT FM":"94.0","TRT Nağme":"97.8","TRT Türkü":"90.8","TRT Radyo Haber":"96.0"},"bolge":"Ankara Bölge"},{"il":"KARABÜK","ilce":"Ovacık","ad":"OVACIK-II","adres":"TRT OVACIK-II Verici İstasyonu, Ovacık, KARABÜK","frekanslar":{"TRT FM":"93.8"},"bolge":"Ankara Bölge"},{"il":"KARABÜK","ilce":"Yenice","ad":"YENİCE-I","adres":"TRT YENİCE-I Verici İstasyonu, Yenice, KARABÜK","frekanslar":{"TRT Radyo 1":"90.3","TRT FM":"92.7","TRT Nağme":"95.1","TRT Türkü":"98.2"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Abana","ad":"ABANA","adres":"TRT ABANA Verici İstasyonu, Abana, KASTAMONU","frekanslar":{"TRT Radyo 1":"93.8","TRT FM":"88.8","TRT Türkü":"99.8"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Araç","ad":"ARAÇ","adres":"TRT ARAÇ Verici İstasyonu, Araç, KASTAMONU","frekanslar":{"TRT Radyo 1":"92.3","TRT FM":"103.2","TRT Nağme":"95.5","TRT Türkü":"100.5"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Araç","ad":"BOYALI","adres":"TRT BOYALI Verici İstasyonu, Araç, KASTAMONU","frekanslar":{"TRT Radyo 1":"94.3","TRT FM":"103.0"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Araç","ad":"YUKARI GÜRNE","adres":"TRT YUKARI GÜRNE Verici İstasyonu, Araç, KASTAMONU","frekanslar":{"TRT FM":"101.1"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Azdavay","ad":"AZDAVAY","adres":"TRT AZDAVAY Verici İstasyonu, Azdavay, KASTAMONU","frekanslar":{"TRT FM":"102.3"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Bozkurt","ad":"BOZKURT","adres":"TRT BOZKURT Verici İstasyonu, Bozkurt, KASTAMONU","frekanslar":{"TRT FM":"95.8"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Bozkurt","ad":"BOZKURT-II","adres":"TRT BOZKURT-II Verici İstasyonu, Bozkurt, KASTAMONU","frekanslar":{"TRT Radyo 1":"101.5","TRT FM":"97.5","TRT Türkü":"103.5"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Cide","ad":"CİDE","adres":"TRT CİDE Verici İstasyonu, Cide, KASTAMONU","frekanslar":{"TRT Radyo 1":"90.3","TRT FM":"92.7"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Çatalzeytin","ad":"ÇATALZEYTİN","adres":"TRT ÇATALZEYTİN Verici İstasyonu, Çatalzeytin, KASTAMONU","frekanslar":{"TRT Radyo 1":"103.1","TRT FM":"89.5","TRT Türkü":"101.0"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Daday","ad":"BALLIDAĞ RL","adres":"TRT BALLIDAĞ RL Verici İstasyonu, Daday, KASTAMONU","frekanslar":{"TRT Radyo 1":"99.0","TRT FM":"103.3","TRT Nağme":"105.7","TRT Türkü":"101.4"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Doğanyurt","ad":"DOĞANYURT","adres":"TRT DOĞANYURT Verici İstasyonu, Doğanyurt, KASTAMONU","frekanslar":{"TRT FM":"103.9"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Hanönü","ad":"HANÖNÜ-I","adres":"TRT HANÖNÜ-I Verici İstasyonu, Hanönü, KASTAMONU","frekanslar":{"TRT Radyo 1":"100.3","TRT FM":"102.3","TRT Nağme":"106.3","TRT Türkü":"104.3"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"İhsangazi","ad":"İHSANGAZİ","adres":"TRT İHSANGAZİ Verici İstasyonu, İhsangazi, KASTAMONU","frekanslar":{"TRT Radyo 1":"88.0","TRT FM":"103.5","TRT Nağme":"94.7","TRT Türkü":"97.7"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"İnebolu","ad":"İNEBOLU","adres":"TRT İNEBOLU Verici İstasyonu, İnebolu, KASTAMONU","frekanslar":{"TRT Radyo 1":"94.5","TRT FM":"96.9"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Küre","ad":"KÜRE RL","adres":"TRT KÜRE RL Verici İstasyonu, Küre, KASTAMONU","frekanslar":{"TRT FM":"107.1","TRT Nağme":"87.9","TRT Türkü":"105.1"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Küre","ad":"KÜRE","adres":"TRT KÜRE Verici İstasyonu, Küre, KASTAMONU","frekanslar":{"TRT FM":"92.5"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Merkez","ad":"KASTAMONU-II","adres":"TRT KASTAMONU-II Verici İstasyonu, Merkez, KASTAMONU","frekanslar":{"TRT Radyo 1":"104.0","TRT FM":"91.5","TRT Nağme":"101.9","TRT Türkü":"97.9","TRT Radyo Haber":"88.2"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Pınarbaşı","ad":"PINARBAŞI-IV","adres":"TRT PINARBAŞI-IV Verici İstasyonu, Pınarbaşı, KASTAMONU","frekanslar":{"TRT FM":"97.1"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Şenpazar","ad":"ŞENPAZAR-I","adres":"TRT ŞENPAZAR-I Verici İstasyonu, Şenpazar, KASTAMONU","frekanslar":{"TRT FM":"93.1"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Taşköprü","ad":"TAŞKÖPRÜ RL","adres":"TRT TAŞKÖPRÜ RL Verici İstasyonu, Taşköprü, KASTAMONU","frekanslar":{"TRT FM":"102.8"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"Tosya","ad":"TOSYA","adres":"TRT TOSYA Verici İstasyonu, Tosya, KASTAMONU","frekanslar":{"TRT Radyo 1":"90.3","TRT FM":"92.7","TRT Nağme":"100.2","TRT Türkü":"97.5"},"bolge":"Ankara Bölge"},{"il":"KASTAMONU","ilce":"İnebolu","ad":"GEMİCİLER","adres":"TRT GEMİCİLER Verici İstasyonu, İnebolu, KASTAMONU","frekanslar":{"TRT FM":"95.5"},"bolge":"Ankara Bölge"},{"il":"KAYSERİ","ilce":"Akkışla","ad":"AKKIŞLA","adres":"TRT AKKIŞLA Verici İstasyonu, Akkışla, KAYSERİ","frekanslar":{"TRT Radyo 1":"93.5","TRT FM":"92.1","TRT Nağme":"99.9","TRT Türkü":"101.2"},"bolge":"Ankara Bölge"},{"il":"KAYSERİ","ilce":"Bünyan","ad":"KAYSERİ","adres":"TRT KAYSERİ Verici İstasyonu, Bünyan, KAYSERİ","frekanslar":{"TRT Radyo 1":"89.4","TRT FM":"97.2","TRT Radyo 3":"99.2","TRT Nağme":"103.2","TRT Türkü":"93.3","TRT Radyo Haber":"101.3"},"bolge":"Ankara Bölge"},{"il":"KAYSERİ","ilce":"Develi","ad":"BAKIRDAĞI","adres":"TRT BAKIRDAĞI Verici İstasyonu, Develi, KAYSERİ","frekanslar":{"TRT FM":"88.5"},"bolge":"Ankara Bölge"},{"il":"KAYSERİ","ilce":"Develi","ad":"DEVELİ","adres":"TRT DEVELİ Verici İstasyonu, Develi, KAYSERİ","frekanslar":{"TRT FM":"101.5"},"bolge":"Ankara Bölge"},{"il":"KAYSERİ","ilce":"Felahiye","ad":"FELAHİYE","adres":"TRT FELAHİYE Verici İstasyonu, Felahiye, KAYSERİ","frekanslar":{"TRT Radyo 1":"102.2","TRT FM":"105.1","TRT Nağme":"106.5","TRT Türkü":"107.5"},"bolge":"Ankara Bölge"},{"il":"KAYSERİ","ilce":"Özvatan","ad":"ÖZVATAN","adres":"TRT ÖZVATAN Verici İstasyonu, Özvatan, KAYSERİ","frekanslar":{"TRT FM":"102.7"},"bolge":"Ankara Bölge"},{"il":"KAYSERİ","ilce":"Pınarbaşı","ad":"PINARBAŞI-III","adres":"TRT PINARBAŞI-III Verici İstasyonu, Pınarbaşı, KAYSERİ","frekanslar":{"TRT Radyo 1":"107.1","TRT FM":"105.1","TRT Nağme":"91.5","TRT Türkü":"100.6"},"bolge":"Ankara Bölge"},{"il":"KAYSERİ","ilce":"Yahyalı","ad":"YAHYALI","adres":"TRT YAHYALI Verici İstasyonu, Yahyalı, KAYSERİ","frekanslar":{"TRT FM":"90.9"},"bolge":"Ankara Bölge"},{"il":"KAYSERİ","ilce":"Yeşilhisar","ad":"YEŞİLHİSAR","adres":"TRT YEŞİLHİSAR Verici İstasyonu, Yeşilhisar, KAYSERİ","frekanslar":{"TRT Radyo 1":"95.1","TRT FM":"97.3"},"bolge":"Ankara Bölge"},{"il":"KIRIKKALE","ilce":"Merkez","ad":"DENEK DAĞI","adres":"TRT DENEK DAĞI Verici İstasyonu, Merkez, KIRIKKALE","frekanslar":{"TRT FM":"90.5"},"bolge":"Ankara Bölge"},{"il":"KIRIKKALE","ilce":"Karakeçili","ad":"KARAKEÇİLİ","adres":"TRT KARAKEÇİLİ Verici İstasyonu, Karakeçili, KIRIKKALE","frekanslar":{"TRT FM":"88.3"},"bolge":"Ankara Bölge"},{"il":"KIRIKKALE","ilce":"Merkez","ad":"IRMAK","adres":"TRT IRMAK Verici İstasyonu, Merkez, KIRIKKALE","frekanslar":{"TRT FM":"107.7"},"bolge":"Ankara Bölge"},{"il":"KIRIKKALE","ilce":"Merkez","ad":"KIRIKKALE","adres":"TRT KIRIKKALE Verici İstasyonu, Merkez, KIRIKKALE","frekanslar":{"TRT Radyo 1":"105.9","TRT FM":"89.0","TRT Radyo 3":"97.0","TRT Nağme":"93.7","TRT Türkü":"101.2","TRT Radyo Haber":"93.4"},"bolge":"Ankara Bölge"},{"il":"KIRŞEHİR","ilce":"Akpınar","ad":"AKPINAR","adres":"TRT AKPINAR Verici İstasyonu, Akpınar, KIRŞEHİR","frekanslar":{"TRT Radyo 1":"103.7","TRT FM":"88.3","TRT Nağme":"104.7","TRT Türkü":"107.0"},"bolge":"Ankara Bölge"},{"il":"KIRŞEHİR","ilce":"Kaman","ad":"KAMAN","adres":"TRT KAMAN Verici İstasyonu, Kaman, KIRŞEHİR","frekanslar":{"TRT Radyo 1":"93.1","TRT FM":"105.1","TRT Nağme":"107.5","TRT Türkü":"97.1"},"bolge":"Ankara Bölge"},{"il":"KIRŞEHİR","ilce":"Merkez","ad":"KIRŞEHİR","adres":"TRT KIRŞEHİR Verici İstasyonu, Merkez, KIRŞEHİR","frekanslar":{"TRT Radyo 1":"97.6","TRT FM":"92.0","TRT Nağme":"102.5","TRT Türkü":"88.8","TRT Radyo Haber":"100.8"},"bolge":"Ankara Bölge"},{"il":"KONYA","ilce":"Cihanbeyli","ad":"CİHANBEYLİ","adres":"TRT CİHANBEYLİ Verici İstasyonu, Cihanbeyli, KONYA","frekanslar":{"TRT Radyo 1":"95.0","TRT FM":"90.7","TRT Nağme":"99.6","TRT Türkü":"103.4"},"bolge":"Ankara Bölge"},{"il":"KONYA","ilce":"Tuzlukçu","ad":"AKŞEHİR","adres":"TRT AKŞEHİR Verici İstasyonu, Tuzlukçu, KONYA","frekanslar":{"TRT Radyo 1":"89.2","TRT FM":"95.8","TRT Nağme":"101.0","TRT Türkü":"92.4"},"bolge":"Ankara Bölge"},{"il":"KONYA","ilce":"Kulu","ad":"KULU MAKAS","adres":"TRT KULU MAKAS Verici İstasyonu, Kulu, KONYA","frekanslar":{"TRT FM":"89.5"},"bolge":"Ankara Bölge"},{"il":"NEVŞEHİR","ilce":"Avanos","ad":"İDİŞ RL","adres":"TRT İDİŞ RL Verici İstasyonu, Avanos, NEVŞEHİR","frekanslar":{"TRT Radyo 1":"99.6","TRT FM":"95.0","TRT Radyo 3":"93.7","TRT Nağme":"90.0","TRT Türkü":"103.0"},"bolge":"Ankara Bölge"},{"il":"NEVŞEHİR","ilce":"Merkez","ad":"NEVŞEHİR-II","adres":"TRT NEVŞEHİR-II Verici İstasyonu, Merkez, NEVŞEHİR","frekanslar":{"TRT Radyo 1":"101.1","TRT FM":"102.7","TRT Nağme":"104.4","TRT Türkü":"107.1","TRT Radyo Haber":"100.0"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Yıldızeli","ad":"YILDIZELİ","adres":"TRT YILDIZELİ Verici İstasyonu, Yıldızeli, SİVAS","frekanslar":{"TRT FM":"98.1"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Altınyayla","ad":"ALTINYAYLA-II","adres":"TRT ALTINYAYLA-II Verici İstasyonu, Altınyayla, SİVAS","frekanslar":{"TRT Radyo 1":"89.2","TRT FM":"103.5","TRT Nağme":"91.1","TRT Türkü":"102.0"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Divriği","ad":"DİVRİĞİ-II","adres":"TRT DİVRİĞİ-II Verici İstasyonu, Divriği, SİVAS","frekanslar":{"TRT Radyo 1":"97.5","TRT FM":"91.5","TRT Nağme":"99.8","TRT Türkü":"101.0"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Doğanşar","ad":"DOĞANŞAR","adres":"TRT DOĞANŞAR Verici İstasyonu, Doğanşar, SİVAS","frekanslar":{"TRT Radyo 1":"91.5","TRT FM":"93.5"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Gürün","ad":"GÜRÜN-II","adres":"TRT GÜRÜN-II Verici İstasyonu, Gürün, SİVAS","frekanslar":{"TRT Radyo 1":"88.5","TRT FM":"90.7","TRT Nağme":"92.1","TRT Türkü":"98.0"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Gürün","ad":"OSMANDEDE","adres":"TRT OSMANDEDE Verici İstasyonu, Gürün, SİVAS","frekanslar":{"TRT FM":"89.1"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Gürün","ad":"SUÇATI RL","adres":"TRT SUÇATI RL Verici İstasyonu, Gürün, SİVAS","frekanslar":{"TRT FM":"101.1"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"İmranlı","ad":"İMRANLI RL","adres":"TRT İMRANLI RL Verici İstasyonu, İmranlı, SİVAS","frekanslar":{"TRT FM":"91.5"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"İmranlı","ad":"KARACAÖREN","adres":"TRT KARACAÖREN Verici İstasyonu, İmranlı, SİVAS","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"İmranlı","ad":"İMRANLI","adres":"TRT İMRANLI Verici İstasyonu, İmranlı, SİVAS","frekanslar":{"TRT Radyo 1":"101.3","TRT FM":"103.3"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"İmranlı","ad":"YILDIZ","adres":"TRT YILDIZ Verici İstasyonu, İmranlı, SİVAS","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Kangal","ad":"ALACAHAN","adres":"TRT ALACAHAN Verici İstasyonu, Kangal, SİVAS","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Kangal","ad":"KANGAL RL","adres":"TRT KANGAL RL Verici İstasyonu, Kangal, SİVAS","frekanslar":{"TRT Radyo 1":"97.6","TRT FM":"94.4","TRT Nağme":"89.0","TRT Türkü":"90.0"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Koyulhisar","ad":"KOYULHİSAR","adres":"TRT KOYULHİSAR Verici İstasyonu, Koyulhisar, SİVAS","frekanslar":{"TRT FM":"93.7"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Merkez","ad":"SİVAS","adres":"TRT SİVAS Verici İstasyonu, Merkez, SİVAS","frekanslar":{"TRT Radyo 1":"93.6","TRT FM":"98.3","TRT Radyo 3":"90.4","TRT Nağme":"100.9","TRT Türkü":"95.8","TRT Radyo Haber":"91.7"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Suşehri","ad":"SUŞEHRİ RL","adres":"TRT SUŞEHRİ RL Verici İstasyonu, Suşehri, SİVAS","frekanslar":{"TRT FM":"99.5"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Şarkışla","ad":"ŞARKIŞLA RL","adres":"TRT ŞARKIŞLA RL Verici İstasyonu, Şarkışla, SİVAS","frekanslar":{"TRT Radyo 1":"106.9","TRT FM":"101.6","TRT Nağme":"88.5","TRT Türkü":"99.6"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Yıldızeli","ad":"SARIÇAL","adres":"TRT SARIÇAL Verici İstasyonu, Yıldızeli, SİVAS","frekanslar":{"TRT FM":"97.2"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Yıldızeli","ad":"ÇAĞLAYAN","adres":"TRT ÇAĞLAYAN Verici İstasyonu, Yıldızeli, SİVAS","frekanslar":{"TRT FM":"93.0"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Zara","ad":"ZARA","adres":"TRT ZARA Verici İstasyonu, Zara, SİVAS","frekanslar":{"TRT FM":"97.7"},"bolge":"Ankara Bölge"},{"il":"SİVAS","ilce":"Zara","ad":"ZOĞALLI","adres":"TRT ZOĞALLI Verici İstasyonu, Zara, SİVAS","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"YOZGAT","ilce":"Akdağmadeni","ad":"AKDAĞMADENİ","adres":"TRT AKDAĞMADENİ Verici İstasyonu, Akdağmadeni, YOZGAT","frekanslar":{"TRT FM":"92.5"},"bolge":"Ankara Bölge"},{"il":"YOZGAT","ilce":"Akdağmadeni","ad":"BOZHÜYÜK","adres":"TRT BOZHÜYÜK Verici İstasyonu, Akdağmadeni, YOZGAT","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"YOZGAT","ilce":"Aydıncık","ad":"AYDINCIK","adres":"TRT AYDINCIK Verici İstasyonu, Aydıncık, YOZGAT","frekanslar":{"TRT FM":"102.9"},"bolge":"Ankara Bölge"},{"il":"YOZGAT","ilce":"Çayıralan","ad":"ÇAYIRALAN","adres":"TRT ÇAYIRALAN Verici İstasyonu, Çayıralan, YOZGAT","frekanslar":{"TRT FM":"97.3"},"bolge":"Ankara Bölge"},{"il":"YOZGAT","ilce":"Kadışehri","ad":"KADIŞEHRİ","adres":"TRT KADIŞEHRİ Verici İstasyonu, Kadışehri, YOZGAT","frekanslar":{"TRT Radyo 1":"91.9","TRT FM":"93.9"},"bolge":"Ankara Bölge"},{"il":"YOZGAT","ilce":"Merkez","ad":"YOZGAT RL","adres":"TRT YOZGAT RL Verici İstasyonu, Merkez, YOZGAT","frekanslar":{"TRT Radyo 1":"98.0","TRT FM":"96.0","TRT Nağme":"89.8","TRT Türkü":"104.0","TRT Radyo Haber":"107.8"},"bolge":"Ankara Bölge"},{"il":"YOZGAT","ilce":"Saraykent","ad":"SARAYKENT","adres":"TRT SARAYKENT Verici İstasyonu, Saraykent, YOZGAT","frekanslar":{"TRT FM":"97.7"},"bolge":"Ankara Bölge"},{"il":"YOZGAT","ilce":"Sarıkaya","ad":"SARIKAYA","adres":"TRT SARIKAYA Verici İstasyonu, Sarıkaya, YOZGAT","frekanslar":{"TRT FM":"104.1"},"bolge":"Ankara Bölge"},{"il":"YOZGAT","ilce":"Şefaatli","ad":"ŞEFAATLİ","adres":"TRT ŞEFAATLİ Verici İstasyonu, Şefaatli, YOZGAT","frekanslar":{"TRT FM":"92.5"},"bolge":"Ankara Bölge"},{"il":"ZONGULDAK","ilce":"Ereğli","ad":"EREĞLİ","adres":"TRT EREĞLİ Verici İstasyonu, Ereğli, ZONGULDAK","frekanslar":{"TRT FM":"101.5"},"bolge":"Ankara Bölge"},{"il":"ZONGULDAK","ilce":"Çaycuma","ad":"ÇAYCUMA RL","adres":"TRT ÇAYCUMA RL Verici İstasyonu, Çaycuma, ZONGULDAK","frekanslar":{"TRT Radyo 1":"106.9","TRT FM":"104.9","TRT Nağme":"96.4","TRT Türkü":"102.4"},"bolge":"Ankara Bölge"},{"il":"ZONGULDAK","ilce":"Çaycuma","ad":"HİSARÖNÜ","adres":"TRT HİSARÖNÜ Verici İstasyonu, Çaycuma, ZONGULDAK","frekanslar":{"TRT FM":"95.1"},"bolge":"Ankara Bölge"},{"il":"ZONGULDAK","ilce":"Devrek","ad":"DEVREK","adres":"TRT DEVREK Verici İstasyonu, Devrek, ZONGULDAK","frekanslar":{"TRT FM":"91.5"},"bolge":"Ankara Bölge"},{"il":"ZONGULDAK","ilce":"Devrek","ad":"SABUNLAR","adres":"TRT SABUNLAR Verici İstasyonu, Devrek, ZONGULDAK","frekanslar":{"TRT FM":"87.5"},"bolge":"Ankara Bölge"},{"il":"ZONGULDAK","ilce":"Merkez","ad":"ZONGULDAK-II","adres":"TRT ZONGULDAK-II Verici İstasyonu, Merkez, ZONGULDAK","frekanslar":{"TRT Radyo 1":"88.5","TRT FM":"98.0","TRT Nağme":"93.0","TRT Türkü":"103.2"},"bolge":"Ankara Bölge"},{"il":"ZONGULDAK","ilce":"Merkez","ad":"ZONGULDAK","adres":"TRT ZONGULDAK Verici İstasyonu, Merkez, ZONGULDAK","frekanslar":{"TRT Radyo 1":"88.8","TRT FM":"97.2","TRT Radyo 3":"99.2","TRT Nağme":"87.8","TRT Türkü":"93.4"},"bolge":"Ankara Bölge"}];
+  var ALL_LOCAL_DB = CUKUROVA_DB.concat(ANKARA_DB);
+  var REGION_DBS = { "Çukurova Bölge": CUKUROVA_DB, "Ankara Bölge": ANKARA_DB };
   var RTUK_PROXY = "https://rtuk-proxy.21kanatburak.workers.dev";
   var TR_81 = ["ADANA","ADIYAMAN","AFYONKARAHİSAR","AĞRI","AKSARAY","AMASYA","ANKARA","ANTALYA","ARDAHAN","ARTVİN","AYDIN","BALIKESİR","BARTIN","BATMAN","BAYBURT","BİLECİK","BİNGÖL","BİTLİS","BOLU","BURDUR","BURSA","ÇANAKKALE","ÇANKIRI","ÇORUM","DENİZLİ","DİYARBAKIR","DÜZCE","EDİRNE","ELAZIĞ","ERZİNCAN","ERZURUM","ESKİŞEHİR","GAZİANTEP","GİRESUN","GÜMÜŞHANE","HAKKARİ","HATAY","IĞDIR","ISPARTA","İSTANBUL","İZMİR","KAHRAMANMARAŞ","KARABÜK","KARAMAN","KARS","KASTAMONU","KAYSERİ","KIBRIS","KIRIKKALE","KIRKLARELİ","KIRŞEHİR","KİLİS","KOCAELİ","KONYA","KÜTAHYA","MALATYA","MANİSA","MARDİN","MERSİN","MUĞLA","MUŞ","NEVŞEHİR","NİĞDE","ORDU","OSMANİYE","RİZE","SAKARYA","SAMSUN","SİİRT","SİNOP","SİVAS","ŞANLIURFA","ŞIRNAK","TEKİRDAĞ","TOKAT","TRABZON","TUNCELİ","UŞAK","VAN","YALOVA","YOZGAT","ZONGULDAK"];
-  // Çukurova 15 il/bölge APK'dan hazır; diğer 7 bölge demo amaçlı geçici il dağılımıdır, listeler geldikçe güncellenecek
+  // Çukurova (57 istasyon) ve Ankara (143 istasyon) listeleri hazır; diğer 6 bölge canlı RTÜK üzerinden çalışır
   var TRT_REGIONS = {
     "Çukurova Bölge": ["ADANA","ADIYAMAN","AKSARAY","GAZİANTEP","HATAY","KAHRAMANMARAŞ","KARAMAN","KAYSERİ","KIBRIS","KİLİS","KONYA","MERSİN","NİĞDE","OSMANİYE","ŞANLIURFA"],
     "Ankara Bölge": ["AFYONKARAHİSAR","AMASYA","ANKARA","BARTIN","BOLU","ÇANKIRI","ÇORUM","DÜZCE","ESKİŞEHİR","KARABÜK","KASTAMONU","KIRIKKALE","KIRŞEHİR","KÜTAHYA","NEVŞEHİR","SİNOP","SİVAS","YOZGAT","ZONGULDAK"],
@@ -16001,9 +16004,37 @@ textarea {
   function mapsUrl(query) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
   }
-  function customAddrKey(ad) { return "trtFreqCustomAddr_" + ad; }
-  function getCustomAddr(ad) {
-    try { return localStorage.getItem(customAddrKey(ad)) || ""; } catch(e) { return ""; }
+  function customAddrKey(ad, il) { return il ? ("trtFreqCustomAddr_" + il + "_" + ad) : ("trtFreqCustomAddr_" + ad); }
+  function stationKey(s) { return (s.il || "") + "::" + (s.ad || ""); }
+  function getCustomAddr(ad, il) {
+    try {
+      if (il) {
+        var v = localStorage.getItem(customAddrKey(ad, il));
+        if (v) return v;
+      }
+      return localStorage.getItem(customAddrKey(ad)) || "";
+    } catch(e) { return ""; }
+  }
+  function getActiveRegionKey() {
+    var regSel = document.getElementById("fgRegionSelect");
+    return regSel ? (regSel.value || "Çukurova Bölge") : "Çukurova Bölge";
+  }
+  function getDbForRegion(regionKey) {
+    if (!regionKey || regionKey === "ALL") return ALL_LOCAL_DB;
+    return REGION_DBS[regionKey] || [];
+  }
+  function getShortRegionLabel(regionKey) {
+    if (regionKey === "ALL") return "81 İl";
+    return String(regionKey || "Çukurova Bölge").replace(" Bölge", "");
+  }
+  function findStation(ad, il) {
+    var db = getDbForRegion(getActiveRegionKey());
+    var found = null;
+    if (il) {
+      found = db.find(function(x){ return x.ad === ad && x.il === il; }) ||
+              ALL_LOCAL_DB.find(function(x){ return x.ad === ad && x.il === il; });
+    }
+    return found || db.find(function(x){ return x.ad === ad; }) || ALL_LOCAL_DB.find(function(x){ return x.ad === ad; });
   }
   function setBadge(text, state) {
     var el = document.getElementById("fgLiveStatus");
@@ -16030,7 +16061,6 @@ textarea {
   }
 
   window.fgShowSub = function(tab) {
-    // Geriye dönük uyumluluk: 'live' istenirse aynı 'stations' ekranında kal
     var target = (tab === "reverse") ? "reverse" : "stations";
     ["stations","reverse"].forEach(function(k) {
       var pane = document.getElementById("fg-pane-" + k);
@@ -16044,16 +16074,16 @@ textarea {
   window.fgEnsureInit = function() {
     if (_initDone) return;
     _initDone = true;
-    var localProvs = {};
-    CUKUROVA_DB.forEach(function(s) { localProvs[s.il] = (localProvs[s.il] || 0) + 1; });
+    var allProvs = {};
+    ALL_LOCAL_DB.forEach(function(s) { allProvs[s.il] = (allProvs[s.il] || 0) + 1; });
 
     var selRevProv = document.getElementById("fgRevProv");
     var regSel = document.getElementById("fgRegionSelect");
     window.fgPopulateProvSelect(regSel ? regSel.value : "Çukurova Bölge");
     if (selRevProv) {
-      var ropts = '<option value="">Tüm Çukurova İlleri (15 İl / Bölge)</option>';
-      Object.keys(localProvs).sort(function(a,b){return a.localeCompare(b,"tr");}).forEach(function(p) {
-        ropts += '<option value="' + esc(p) + '">' + esc(p) + '</option>';
+      var ropts = '<option value="">Tüm Hazır Bölgeler (Çukurova + Ankara • ' + ALL_LOCAL_DB.length + ')</option>';
+      Object.keys(allProvs).sort(function(a,b){return a.localeCompare(b,"tr");}).forEach(function(p) {
+        ropts += '<option value="' + esc(p) + '">' + esc(p) + ' (' + allProvs[p] + ')</option>';
       });
       selRevProv.innerHTML = ropts;
     }
@@ -16066,35 +16096,46 @@ textarea {
     var selProv = document.getElementById("fgProvSelect");
     var lblProv = document.getElementById("fgProvLabel");
     if (!selProv) return;
-    var localProvs = {};
-    CUKUROVA_DB.forEach(function(s) { localProvs[s.il] = (localProvs[s.il] || 0) + 1; });
 
     var opts = "";
-    if (!regionKey || regionKey === "Çukurova Bölge") {
-      if (lblProv) lblProv.textContent = "İl Seçin (Çukurova)";
-      opts += '<option value="">Tümü (' + CUKUROVA_DB.length + ' İstasyon)</option>';
-      Object.keys(localProvs).sort(function(a,b){return a.localeCompare(b,"tr");}).forEach(function(p) {
-        opts += '<option value="' + esc(p) + '">' + esc(p) + ' (' + localProvs[p] + ')</option>';
+    if (REGION_DBS[regionKey]) {
+      var regDb = REGION_DBS[regionKey];
+      var regProvs = {};
+      regDb.forEach(function(s) { regProvs[s.il] = (regProvs[s.il] || 0) + 1; });
+      if (lblProv) lblProv.textContent = "İl Seçin (" + getShortRegionLabel(regionKey) + ")";
+      opts += '<option value="">Tümü (' + regDb.length + ' İstasyon)</option>';
+      Object.keys(regProvs).sort(function(a,b){return a.localeCompare(b,"tr");}).forEach(function(p) {
+        opts += '<option value="' + esc(p) + '">' + esc(p) + ' (' + regProvs[p] + ')</option>';
       });
+      // Bölgeye kayıtlı ama hazır listede henüz olmayan iller (örn. Ankara Bölge'de Amasya/Kütahya/Sinop)
+      var extraLive = (TRT_REGIONS[regionKey] || []).filter(function(p){ return !regProvs[p]; }).sort(function(a,b){return a.localeCompare(b,"tr");});
+      if (extraLive.length) {
+        opts += '<optgroup label="Diğer İl (Canlı RTÜK)">';
+        extraLive.forEach(function(p) {
+          opts += '<option value="__LIVE__:' + esc(p) + '">' + esc(p) + ' (Canlı RTÜK)</option>';
+        });
+        opts += '</optgroup>';
+      }
     } else if (regionKey === "ALL") {
+      var allLocalProvs = {};
+      ALL_LOCAL_DB.forEach(function(s) { allLocalProvs[s.il] = (allLocalProvs[s.il] || 0) + 1; });
       if (lblProv) lblProv.textContent = "İl Seçin (81 İl)";
-      opts += '<option value="">Tümü (Çukurova — ' + CUKUROVA_DB.length + ')</option>';
-      opts += '<optgroup label="Çukurova Bölge (Hazır)">';
-      Object.keys(localProvs).sort(function(a,b){return a.localeCompare(b,"tr");}).forEach(function(p) {
-        opts += '<option value="' + esc(p) + '">' + esc(p) + ' (' + localProvs[p] + ')</option>';
+      opts += '<option value="">Tümü (Çukurova + Ankara — ' + ALL_LOCAL_DB.length + ')</option>';
+      opts += '<optgroup label="Hazır İller (Çukurova + Ankara)">';
+      Object.keys(allLocalProvs).sort(function(a,b){return a.localeCompare(b,"tr");}).forEach(function(p) {
+        opts += '<option value="' + esc(p) + '">' + esc(p) + ' (' + allLocalProvs[p] + ')</option>';
       });
       opts += '</optgroup><optgroup label="Diğer İller (Canlı RTÜK)">';
       TR_81.forEach(function(p) {
-        if (!localProvs[p]) opts += '<option value="__LIVE__:' + esc(p) + '">' + esc(p) + ' (Canlı)</option>';
+        if (!allLocalProvs[p]) opts += '<option value="__LIVE__:' + esc(p) + '">' + esc(p) + ' (Canlı)</option>';
       });
       opts += '</optgroup>';
     } else {
       var list = (TRT_REGIONS[regionKey] || []).slice().sort(function(a,b){return a.localeCompare(b,"tr");});
-      if (lblProv) lblProv.textContent = "İl Seçin (" + regionKey.replace(" Bölge","") + ")";
+      if (lblProv) lblProv.textContent = "İl Seçin (" + getShortRegionLabel(regionKey) + ")";
       opts += '<option value="">İl Seçin (' + list.length + ' il)</option>';
       list.forEach(function(p) {
-        if (localProvs[p]) opts += '<option value="' + esc(p) + '">' + esc(p) + ' (' + localProvs[p] + ')</option>';
-        else opts += '<option value="__LIVE__:' + esc(p) + '">' + esc(p) + ' (Canlı RTÜK)</option>';
+        opts += '<option value="__LIVE__:' + esc(p) + '">' + esc(p) + ' (Canlı RTÜK)</option>';
       });
     }
     selProv.innerHTML = opts;
@@ -16116,17 +16157,17 @@ textarea {
     var liveBox = document.getElementById("fgInlineRtukBox");
     window.fgPopulateProvSelect(regionKey);
 
-    if (regionKey === "Çukurova Bölge" || regionKey === "ALL") {
+    if (REGION_DBS[regionKey] || regionKey === "ALL") {
       if (liveBox) liveBox.style.display = "none";
       if (offSec) offSec.style.display = "block";
-      setModeBadge(regionKey === "ALL" ? ("81 İl • " + CUKUROVA_DB.length + " Hazır") : ("Çukurova • " + CUKUROVA_DB.length + " Hazır"), false);
+      var dbLen = getDbForRegion(regionKey).length;
+      setModeBadge(getShortRegionLabel(regionKey) + " • " + dbLen + " Hazır", false);
       window.fgPopulateStationSelect("");
       window.fgRenderStations();
     } else {
-      // Henüz kayıtlı listesi olmayan bölge: il seçildiğinde aynı ekranda RTÜK açılır
       if (offSec) offSec.style.display = "none";
       if (liveBox) liveBox.style.display = "block";
-      setModeBadge(regionKey.replace(" Bölge","") + " • Canlı", true);
+      setModeBadge(getShortRegionLabel(regionKey) + " • Canlı", true);
       var titleEl = document.getElementById("fgLiveCityTitle");
       if (titleEl) titleEl.textContent = regionKey + " • Canlı RTÜK";
       var subEl = document.getElementById("fgLiveRegionSub");
@@ -16146,10 +16187,13 @@ textarea {
     var lbl = document.getElementById("fgSecondLabel");
     if (!sel) return;
     if (lbl) lbl.textContent = "İstasyon / İlçe";
-    var list = prov ? CUKUROVA_DB.filter(function(s){return s.il === prov;}) : CUKUROVA_DB;
+    var regionKey = getActiveRegionKey();
+    var baseDb = getDbForRegion(regionKey);
+    var list = prov ? baseDb.filter(function(s){return s.il === prov;}) : baseDb;
     var html = '<option value="">Tüm İstasyonlar (' + list.length + ')</option>';
-    list.slice().sort(function(a,b){return a.ad.localeCompare(b.ad,"tr");}).forEach(function(s) {
-      html += '<option value="' + esc(s.ad) + '">' + esc(s.ad) + (prov ? '' : ' (' + esc(s.il) + ')') + '</option>';
+    list.slice().sort(function(a,b){return a.ad.localeCompare(b.ad,"tr") || a.il.localeCompare(b.il,"tr");}).forEach(function(s) {
+      var val = stationKey(s);
+      html += '<option value="' + esc(val) + '">' + esc(s.ad) + (prov ? (regionKey === "ALL" ? ' (' + esc(s.bolge.replace(" Bölge","")) + ')' : '') : ' (' + esc(s.il) + ')') + '</option>';
     });
     sel.innerHTML = html;
   };
@@ -16197,7 +16241,9 @@ textarea {
     _liveBroadcasts = [];
     if (liveBox) liveBox.style.display = "none";
     if (offSec) offSec.style.display = "block";
-    var badgeTxt = val ? (val + (REGION_MAP[val] ? " • Hazır" : "")) : ("Çukurova • " + CUKUROVA_DB.length + " Hazır");
+    var regionKey = getActiveRegionKey();
+    var dbLen = getDbForRegion(regionKey).length;
+    var badgeTxt = val ? (val + " • Hazır") : (getShortRegionLabel(regionKey) + " • " + dbLen + " Hazır");
     setModeBadge(badgeTxt, false);
     window.fgPopulateStationSelect(val);
     window.fgRenderStations();
@@ -16205,9 +16251,11 @@ textarea {
 
   window.fgVerifyCurrentProvRtuk = function() {
     var prov = document.getElementById("fgProvSelect").value || "";
-    var cityName = (prov && prov.indexOf("__LIVE__:") !== 0) ? prov : "ADANA";
+    var regionKey = getActiveRegionKey();
+    var defaultCity = (regionKey === "Ankara Bölge") ? "ANKARA" : "ADANA";
+    var cityName = (prov && prov.indexOf("__LIVE__:") !== 0) ? prov : defaultCity;
     if (!prov) {
-      if (typeof window.showToast === "function") window.showToast("İl seçili değil; varsayılan ADANA teyit ediliyor");
+      if (typeof window.showToast === "function") window.showToast("İl seçili değil; varsayılan " + defaultCity + " teyit ediliyor");
     }
     var liveBox = document.getElementById("fgInlineRtukBox");
     _isVerifyMode = true;
@@ -16231,11 +16279,11 @@ textarea {
     if (!el) return;
     var card = el.closest ? el.closest(".fg-station-card") : el.parentNode;
     if (!card) return;
-    var ad = card.getAttribute("data-ad") || "";
+    var key = card.getAttribute("data-key") || card.getAttribute("data-ad") || "";
     var isOpen = card.classList.toggle("is-open");
-    if (ad) {
-      if (isOpen) _openStationMap[ad] = true;
-      else delete _openStationMap[ad];
+    if (key) {
+      if (isOpen) _openStationMap[key] = true;
+      else delete _openStationMap[key];
     }
   };
 
@@ -16270,10 +16318,11 @@ textarea {
     }
     _isLiveMode = false;
     var regSelReset = document.getElementById("fgRegionSelect");
-    if (regSelReset) regSelReset.value = "Çukurova Bölge";
-    window.fgPopulateProvSelect("Çukurova Bölge");
+    var targetReg = (regSelReset && REGION_DBS[regSelReset.value]) ? regSelReset.value : "Çukurova Bölge";
+    if (regSelReset) regSelReset.value = targetReg;
+    window.fgPopulateProvSelect(targetReg);
     document.getElementById("fgProvSelect").value = "";
-    setModeBadge("Çukurova • " + CUKUROVA_DB.length + " Hazır", false);
+    setModeBadge(getShortRegionLabel(targetReg) + " • " + getDbForRegion(targetReg).length + " Hazır", false);
     window.fgPopulateStationSelect("");
     window.fgRenderStations();
     if (typeof window.showToast === "function") window.showToast("RTÜK listesi silindi");
@@ -16281,11 +16330,13 @@ textarea {
 
   window.fgQuickPick = function(il, ad) {
     window.fgEnsureInit();
+    var targetSt = ALL_LOCAL_DB.find(function(s){ return s.il === il && s.ad === ad; });
+    var targetReg = targetSt ? targetSt.bolge : (REGION_MAP[il] || "Çukurova Bölge");
     var regSelQp = document.getElementById("fgRegionSelect");
-    if (regSelQp && REGION_MAP[il]) { regSelQp.value = REGION_MAP[il]; window.fgPopulateProvSelect(REGION_MAP[il]); }
+    if (regSelQp) { regSelQp.value = targetReg; window.fgPopulateProvSelect(targetReg); }
     document.getElementById("fgProvSelect").value = il;
     window.fgOnProvinceChange();
-    document.getElementById("fgStationSelect").value = ad;
+    document.getElementById("fgStationSelect").value = il + "::" + ad;
     document.getElementById("fgSearchInput").value = "";
     window.fgShowSub("stations");
     window.fgRenderStations();
@@ -16302,13 +16353,14 @@ textarea {
     _activeLiveCityId = "";
     _activeLiveCityName = "";
     var regSelReset = document.getElementById("fgRegionSelect");
-    if (regSelReset) regSelReset.value = "Çukurova Bölge";
-    window.fgPopulateProvSelect("Çukurova Bölge");
+    var targetReg = (regSelReset && REGION_DBS[regSelReset.value]) ? regSelReset.value : "Çukurova Bölge";
+    if (regSelReset) regSelReset.value = targetReg;
+    window.fgPopulateProvSelect(targetReg);
     document.getElementById("fgProvSelect").value = "";
     document.getElementById("fgSearchInput").value = "";
     document.getElementById("fgInlineRtukBox").style.display = "none";
     document.getElementById("fgOfflineSection").style.display = "block";
-    setModeBadge("Çukurova • " + CUKUROVA_DB.length + " Hazır", false);
+    setModeBadge(getShortRegionLabel(targetReg) + " • " + getDbForRegion(targetReg).length + " Hazır", false);
     window.fgPopulateStationSelect("");
     document.getElementById("fgStationSelect").value = "";
     document.getElementById("fgRevProv").value = "";
@@ -16318,13 +16370,13 @@ textarea {
     window.fgSearchByFreq();
   };
 
-  window.fgTransferStationToNote = function(ad) {
-    var st = CUKUROVA_DB.find(function(x){return x.ad === ad;});
+  window.fgTransferStationToNote = function(ad, il) {
+    var st = findStation(ad, il);
     if (!st) return;
     var chLines = Object.keys(st.frekanslar).map(function(ch){return ch + ": " + st.frekanslar[ch] + " MHz";}).join(" | ");
     document.getElementById("noteStation").value = st.il + " - " + st.ad;
     var det = document.getElementById("noteDetail");
-    det.value = "Frekanslar: " + chLines + "\nAdres: " + (getCustomAddr(st.ad) || st.adres);
+    det.value = "Frekanslar: " + chLines + "\nAdres: " + (getCustomAddr(st.ad, st.il) || st.adres);
     if (typeof window.buildFieldNote === "function") window.buildFieldNote();
     if (typeof window.saveFieldState === "function") window.saveFieldState();
     window.showPage("view-note");
@@ -16343,15 +16395,18 @@ textarea {
     if (typeof window.showToast === "function") window.showToast(b.name + " saha notuna aktarıldı");
   };
 
-  window.fgEditAddr = function(ad) {
-    var st = CUKUROVA_DB.find(function(x){return x.ad === ad;});
+  window.fgEditAddr = function(ad, il) {
+    var st = findStation(ad, il);
     if (!st) return;
-    var cur = getCustomAddr(ad) || st.adres;
-    var next = window.prompt(ad + " için özel adres veya GPS koordinatı (ör. 37.8712, 32.4567):", cur);
+    var cur = getCustomAddr(ad, st.il) || st.adres;
+    var next = window.prompt(ad + " (" + st.il + ") için özel adres veya GPS koordinatı (ör. 39.8812, 32.8567):", cur);
     if (next === null) return;
     try {
-      if (next.trim()) localStorage.setItem(customAddrKey(ad), next.trim());
-      else localStorage.removeItem(customAddrKey(ad));
+      if (next.trim()) localStorage.setItem(customAddrKey(ad, st.il), next.trim());
+      else {
+        localStorage.removeItem(customAddrKey(ad, st.il));
+        localStorage.removeItem(customAddrKey(ad));
+      }
     } catch(e) {}
     window.fgRenderStations();
     if (typeof window.showToast === "function") window.showToast("İstasyon adresi güncellendi");
@@ -16363,27 +16418,30 @@ textarea {
     if (!wrap) return;
     var prov = document.getElementById("fgProvSelect").value;
     if (prov.indexOf("__LIVE__:") === 0) return;
+    var regionKey = getActiveRegionKey();
+    var baseDb = getDbForRegion(regionKey);
     var stVal = document.getElementById("fgStationSelect").value;
     var q = normTr(document.getElementById("fgSearchInput").value);
 
-    var list = CUKUROVA_DB.filter(function(s) {
+    var list = baseDb.filter(function(s) {
       if (prov && s.il !== prov) return false;
-      if (stVal && s.ad !== stVal) return false;
+      if (stVal && stationKey(s) !== stVal && s.ad !== stVal) return false;
       if (!q) return true;
-      var hay = normTr(s.il + " " + s.ilce + " " + s.ad + " " + Object.keys(s.frekanslar).join(" ") + " " + Object.values(s.frekanslar).join(" "));
+      var hay = normTr(s.il + " " + s.ilce + " " + s.ad + " " + (s.bolge || "") + " " + Object.keys(s.frekanslar).join(" ") + " " + Object.values(s.frekanslar).join(" "));
       return hay.indexOf(q) !== -1;
     });
 
     if (countEl) countEl.textContent = list.length + " istasyon";
     if (!list.length) {
-      wrap.innerHTML = '<div class="fg-empty">Kayıtlı Çukurova istasyonlarında eşleşme yok.<br>Başka bir ili yukarıdaki <strong>İl Seçin (81 İl)</strong> kutusundan seçerek aynı ekranda canlı RTÜK listesini çekebilirsiniz.</div>';
+      wrap.innerHTML = '<div class="fg-empty">Seçili bölgedeki kayıtlı istasyonlarda eşleşme yok.<br>Başka bir ili yukarıdaki <strong>İl Seçin</strong> kutusundan seçerek aynı ekranda canlı RTÜK listesini çekebilirsiniz.</div>';
       return;
     }
-    var limit = Math.min(list.length, 60);
+    var limit = Math.min(list.length, 250);
     var out = "";
     for (var i = 0; i < limit; i++) {
       var s = list[i];
-      var custom = getCustomAddr(s.ad);
+      var sKey = stationKey(s);
+      var custom = getCustomAddr(s.ad, s.il);
       var displayAddr = custom || s.adres;
       var mUrl = mapsUrl(custom || ("TRT " + s.ad + " Verici İstasyonu " + s.il));
       var chKeys = Object.keys(s.frekanslar);
@@ -16391,10 +16449,11 @@ textarea {
         var isHit = q && (normTr(ch).indexOf(q) !== -1 || normTr(s.frekanslar[ch]).indexOf(q) !== -1);
         return '<div class="fg-freq-chip' + (isHit ? ' hit' : '') + '"><span class="fg-freq-ch">' + esc(ch) + '</span><span class="fg-freq-val">' + esc(s.frekanslar[ch]) + ' MHz</span></div>';
       }).join("");
-      var autoOpen = (_allExpanded || limit === 1 || !!_openStationMap[s.ad] || (q && limit <= 3));
-      out += '<div class="fg-station-card' + (autoOpen ? ' is-open' : '') + '" data-ad="' + esc(s.ad) + '">' +
+      var autoOpen = (_allExpanded || limit === 1 || !!_openStationMap[sKey] || (q && limit <= 3));
+      var bolgeTag = (regionKey === "ALL" && s.bolge) ? (' • ' + esc(s.bolge.replace(" Bölge",""))) : '';
+      out += '<div class="fg-station-card' + (autoOpen ? ' is-open' : '') + '" data-ad="' + esc(s.ad) + '" data-key="' + esc(sKey) + '">' +
         '<div class="fg-st-head fg-acc-toggle" onclick="window.fgToggleCard(this)">' +
-          '<div><div class="fg-st-name">' + esc(s.ad) + '</div><div class="fg-st-meta">' + esc(s.il) + ' • ' + esc(s.ilce) + '</div></div>' +
+          '<div><div class="fg-st-name">' + esc(s.ad) + '</div><div class="fg-st-meta">' + esc(s.il) + ' • ' + esc(s.ilce) + bolgeTag + '</div></div>' +
           '<div class="fg-st-head-right"><span class="fg-badge">' + chKeys.length + ' Yayın</span><span class="fg-chevron">▾</span></div>' +
         '</div>' +
         '<div class="fg-st-body">' +
@@ -16402,8 +16461,8 @@ textarea {
           '<div class="fg-addr-box">📍 <strong>Verici Adresi:</strong> ' + esc(displayAddr) + (custom ? ' <span style="color:var(--teal);font-weight:700;">(Özel)</span>' : '') + '</div>' +
           '<div class="fg-btn-row">' +
             '<a class="fg-action-btn maps" href="' + esc(mUrl) + '" target="_blank" rel="noopener noreferrer" onclick="return window.handleExternalLink(event, this.href)">🧭 Yol Tarifi / Harita</a>' +
-            '<button type="button" class="fg-action-btn note" data-ad="' + esc(s.ad) + '" onclick="window.fgTransferStationToNote(this.getAttribute(\'data-ad\'))">📋 Nota Aktar</button>' +
-            '<button type="button" class="fg-action-btn" data-ad="' + esc(s.ad) + '" onclick="window.fgEditAddr(this.getAttribute(\'data-ad\'))">✏️ Adres</button>' +
+            '<button type="button" class="fg-action-btn note" data-ad="' + esc(s.ad) + '" data-il="' + esc(s.il) + '" onclick="window.fgTransferStationToNote(this.getAttribute(\'data-ad\'), this.getAttribute(\'data-il\'))">📋 Nota Aktar</button>' +
+            '<button type="button" class="fg-action-btn" data-ad="' + esc(s.ad) + '" data-il="' + esc(s.il) + '" onclick="window.fgEditAddr(this.getAttribute(\'data-ad\'), this.getAttribute(\'data-il\'))">✏️ Adres</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -16430,29 +16489,35 @@ textarea {
       return;
     }
     var hits = [];
-    CUKUROVA_DB.forEach(function(s) {
+    ALL_LOCAL_DB.forEach(function(s) {
       if (prov && s.il !== prov) return;
       Object.keys(s.frekanslar).forEach(function(ch) {
-        var fv = parseFloat(String(s.frekanslar[ch]).replace(",", "."));
-        var diff = Math.abs(fv - target);
-        if (diff <= tol + 1e-6) {
-          hits.push({ il: s.il, ilce: s.ilce, ad: s.ad, adres: getCustomAddr(s.ad) || s.adres, ch: ch, freq: fv, freqStr: s.frekanslar[ch], diff: diff });
-        }
+        var fRaw = String(s.frekanslar[ch]);
+        var parts = fRaw.split(/[\/\-]+/).map(function(p){ return p.trim(); }).filter(Boolean);
+        parts.forEach(function(p) {
+          var fv = parseFloat(p.replace(",", "."));
+          if (!isFinite(fv)) return;
+          var diff = Math.abs(fv - target);
+          if (diff <= tol + 1e-6) {
+            hits.push({ il: s.il, ilce: s.ilce, ad: s.ad, bolge: s.bolge || "", adres: getCustomAddr(s.ad, s.il) || s.adres, ch: ch, freq: fv, freqStr: p, diff: diff });
+          }
+        });
       });
     });
     hits.sort(function(a,b){ return a.diff - b.diff || a.il.localeCompare(b.il,"tr"); });
-    if (countEl) countEl.textContent = hits.length + " eşleşme bulundu (Çukurova TRT veritabanı)";
+    if (countEl) countEl.textContent = hits.length + " eşleşme bulundu (Çukurova + Ankara • " + ALL_LOCAL_DB.length + " istasyon)";
     if (!hits.length) {
-      wrap.innerHTML = '<div class="fg-empty"><strong>' + esc(target.toFixed(2)) + ' MHz</strong> için yüklü 57 TRT Çukurova istasyonunda eşleşme yok.<br><strong>81 İl RTÜK\'te Ara</strong> butonuna basıp ili seçerek aynı ekranda canlı sorgulayabilirsiniz.</div>';
+      wrap.innerHTML = '<div class="fg-empty"><strong>' + esc(target.toFixed(2)) + ' MHz</strong> için yüklü ' + ALL_LOCAL_DB.length + ' TRT istasyonunda (Çukurova + Ankara) eşleşme yok.<br><strong>81 İl RTÜK\'te Ara</strong> butonuna basıp ili seçerek aynı ekranda canlı sorgulayabilirsiniz.</div>';
       return;
     }
     wrap.innerHTML = hits.map(function(h) {
       var exact = h.diff < 0.005;
       var mUrl = mapsUrl(h.adres);
+      var bShort = h.bolge ? (" • " + h.bolge.replace(" Bölge","")) : "";
       return '<div class="fg-hit-card' + (exact ? ' exact' : '') + '">' +
         '<div class="fg-hit-info">' +
           '<div class="fg-hit-ch">' + esc(h.ch) + (exact ? ' <span class="fg-badge" style="font-size:9.5px;padding:1px 6px;">TAM</span>' : ' <span style="font-size:10.5px;color:var(--text-muted);">(Δ ' + h.diff.toFixed(2) + ')</span>') + '</div>' +
-          '<div class="fg-hit-loc">📍 ' + esc(h.ad) + ' • ' + esc(h.il) + ' (' + esc(h.ilce) + ')</div>' +
+          '<div class="fg-hit-loc">📍 ' + esc(h.ad) + ' • ' + esc(h.il) + ' (' + esc(h.ilce) + ')' + esc(bShort) + '</div>' +
         '</div>' +
         '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">' +
           '<span class="fg-hit-freq">' + esc(h.freqStr) + '</span>' +
